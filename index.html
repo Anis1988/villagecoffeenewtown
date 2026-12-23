@@ -1,2167 +1,411 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Village Coffee Shop | Newtown, Ohio</title>
-  <meta name="description" content="Family-owned coffee shop at 7397 Main St, Suite H, Newtown, OH. Espresso, Lotus plant energy refreshers, homemade breakfast and lunch, fresh bakery, and local goods." />
+  <meta name="description" content="Family-owned coffee house at 7397 Main St, Suite H, Newtown, Ohio. Specialty espresso, Lotus plant energy refreshers, homemade breakfast and lunch, fresh bakery, and local goods." />
   <meta property="og:title" content="Village Coffee Shop | Newtown, Ohio" />
-  <meta property="og:description" content="Fresh coffee, specialty lattes, Lotus refreshers, and homemade breakfast on Main Street in Newtown, Ohio." />
+  <meta property="og:description" content="Fresh coffee, Lotus plant energy refreshers, and homemade breakfast on Main Street in Newtown, Ohio." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Palette derived from Newtown storefront green, stained glass, and walnut logo plaque */
-      --surface: #f7f8f5;
-      --surface-alt: #ebf0ea;
-      --surface-elevated: #ffffff;
-      --ink: #121d17;
-      --ink-muted: #46544b;
-      --line: rgba(18, 29, 23, 0.12);
-      --line-strong: rgba(18, 29, 23, 0.24);
-      --accent: #1b603b;
-      --accent-hover: #144b2e;
-      --accent-on: #f7f8f5;
-      --warm: #8c481c;
-
-      /* Deep botanical forest chromatic surface (Hero, Finder, Footer) */
-      --forest: #0e2319;
-      --forest-elevated: #163224;
-      --forest-ink: #f7f8f5;
-      --forest-muted: #bfd0c5;
-      --forest-line: rgba(247, 248, 245, 0.16);
-      --forest-accent: #e49c5d;
-      --forest-accent-hover: #f0b078;
-      --forest-accent-ink: #140f0a;
-
-      /* Semantic open/closed status text colors */
-      --status-open: #1b603b;
-      --status-closed: #9f352b;
-
-      /* Strict 2-font system (tabular-nums for numeric alignment) */
-      --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-      /* Strict 3-size body scale below hero */
-      --text-heading: clamp(1.75rem, 3.1vw, 2.5rem);
-      --text-body: 1.0625rem;
-      --text-sm: 0.875rem;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --container: 1140px;
-    }
-
-    [data-theme="dark"] {
-      --surface: #0c1712;
-      --surface-alt: #12221a;
-      --surface-elevated: #172b21;
-      --ink: #f3f6f2;
-      --ink-muted: #b0c2b6;
-      --line: rgba(243, 246, 242, 0.13);
-      --line-strong: rgba(243, 246, 242, 0.26);
-      --accent: #68c48b;
-      --accent-hover: #82d4a1;
-      --accent-on: #09150f;
-      --warm: #e49c5d;
-      --status-open: #7ad39c;
-      --status-closed: #f08a80;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: clip;
-    }
-
-    body {
-      font-family: var(--font-body);
-      font-size: var(--text-body);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.62;
-      color: var(--ink);
-      background-color: var(--surface);
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Single-line Navigation: borderless over hero, frosted surface once scrolled */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 80;
-      color: var(--forest-ink);
-      border-bottom: 1px solid transparent;
-      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out);
-    }
-
-    .site-header.scrolled,
-    .site-header.menu-open {
-      background-color: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--ink);
-      border-bottom-color: var(--line);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: #f7f5f2;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: var(--text-sm);
-      font-weight: 500;
-    }
-
-    .nav-links a {
-      position: relative;
-      padding: 6px 0;
-      opacity: 0.88;
-      transition: opacity 180ms var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background-color: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 200ms var(--ease-out);
-    }
-
-    .nav-links a:hover {
-      opacity: 1;
-    }
-
-    .nav-links a:hover::after {
-      transform: scaleX(1);
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .theme-btn,
-    .mobile-toggle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-    }
-
-    .theme-btn:hover,
-    .mobile-toggle:hover {
-      background-color: color-mix(in srgb, currentColor 10%, transparent);
-    }
-
-    .mobile-toggle {
-      display: none;
-    }
-
-    .mobile-drawer {
-      display: none;
-      border-top: 1px solid var(--line);
-      background-color: var(--surface);
-      color: var(--ink);
-    }
-
-    .mobile-drawer.open {
-      display: block;
-    }
-
-    .mobile-drawer-inner {
-      display: flex;
-      flex-direction: column;
-      padding: 16px 24px 24px;
-    }
-
-    .mobile-drawer a {
-      padding: 14px 0;
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mobile-drawer a:last-child {
-      border-bottom: none;
-    }
-
-    /* Full-bleed Photographic Hero bleeding to y = 0 */
-    .hero {
-      position: relative;
-      min-height: 92dvh;
-      min-height: 640px;
-      display: flex;
-      align-items: flex-end;
-      background-color: var(--forest);
-      color: var(--forest-ink);
-      overflow: hidden;
-      padding: 132px 0 72px;
-    }
-
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      transform: scale(1.02);
-    }
-
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(14, 35, 25, 0.72) 0%,
-        rgba(14, 35, 25, 0.36) 38%,
-        rgba(14, 35, 25, 0.88) 80%,
-        #0e2319 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 920px;
-    }
-
-    .hero-crest {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: #f7f5f2;
-      margin-bottom: 24px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.85rem, 6.8vw, 5.75rem);
-      font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
-      color: var(--forest-ink);
-      margin-bottom: 22px;
-    }
-
-    .hero-copy {
-      font-size: var(--text-body);
-      color: var(--forest-muted);
-      max-width: 56ch;
-      margin-bottom: 30px;
-    }
-
-    /* Primary CTA buttons (max 1 per content section) */
-    .cta-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 26px;
-      border-radius: 999px;
-      font-size: var(--text-body);
-      font-weight: 600;
-      background-color: var(--accent);
-      color: var(--accent-on);
-      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-    }
-
-    .cta-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .cta-warm {
-      background-color: var(--forest-accent);
-      color: var(--forest-accent-ink);
-    }
-
-    .cta-warm:hover {
-      background-color: var(--forest-accent-hover);
-    }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--accent);
-      border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-      padding-bottom: 2px;
-      transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
-    }
-
-    .text-link:hover {
-      border-bottom-color: currentColor;
-    }
-
-    /* Shared Section Rhythm */
-    section {
-      padding: 88px 0;
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: var(--text-heading);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-    }
-
-    .section-intro {
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-      max-width: 60ch;
-      margin-bottom: 36px;
-    }
-
-    /* 1. Elegant Interactive Menu Ledger */
-    .menu-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      margin-bottom: 8px;
-    }
-
-    .tab-strip-wrap {
-      position: relative;
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .tab-strip-wrap::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-strip {
-      position: relative;
-      display: inline-flex;
-      min-width: 100%;
-      gap: 28px;
-    }
-
-    .menu-tab {
-      position: relative;
-      padding: 14px 2px;
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 600;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: color 180ms var(--ease-out);
-    }
-
-    .menu-tab:hover,
-    .menu-tab[aria-selected="true"] {
-      color: var(--ink);
-    }
-
-    .menu-tab[aria-selected="true"] {
-      font-weight: 700;
-    }
-
-    .tab-indicator {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 2.5px;
-      background-color: var(--accent);
-      transform-origin: left;
-      transition: transform 220ms var(--ease-out), width 220ms var(--ease-out);
-      pointer-events: none;
-    }
-
-    .menu-filters-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 8px 0 12px;
-    }
-
-    /* Connected Segmented Control (non-button radio group) */
-    .segmented {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--line);
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .segmented::-webkit-scrollbar {
-      display: none;
-    }
-
-    .segmented label {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .segmented input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .segmented span {
-      display: inline-block;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-    }
-
-    .segmented input[type="radio"]:checked + span {
-      background-color: var(--surface-elevated);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .segmented input[type="radio"]:focus-visible + span {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-
-    .search-field {
-      position: relative;
-      flex: 1 1 220px;
-      max-width: 300px;
-    }
-
-    .search-field input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px 0 38px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background-color: var(--surface-elevated);
-      font-size: var(--text-sm);
-      color: var(--ink);
-      transition: border-color 180ms var(--ease-out);
-    }
-
-    .search-field input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-field input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-      width: 15px;
-      height: 15px;
-    }
-
-    /* Clean Hairline Ledger Rows (replaces overwhelming 18-card grid) */
-    .menu-ledger {
-      border-top: 1px solid var(--line);
-    }
-
-    .ledger-row {
-      border-bottom: 1px solid var(--line);
-      transition: background-color 180ms var(--ease-out);
-    }
-
-    .ledger-trigger {
-      width: 100%;
-      text-align: left;
-      padding: 20px 8px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .ledger-row:hover {
-      background-color: color-mix(in srgb, var(--surface-alt) 55%, transparent);
-    }
-
-    .ledger-title {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--ink);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .ledger-summary {
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-      display: block;
-      max-width: 62ch;
-    }
-
-    .ledger-meta {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--warm);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .ledger-plus {
-      width: 28px;
-      height: 28px;
-      display: inline-grid;
-      place-items: center;
-      color: var(--ink-muted);
-      font-size: var(--text-body);
-      font-weight: 500;
-      transition: transform 200ms var(--ease-out), color 180ms var(--ease-out);
-    }
-
-    .ledger-row.expanded .ledger-plus {
-      transform: rotate(45deg);
-      color: var(--accent);
-    }
-
-    .ledger-detail {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 220ms var(--ease-out);
-    }
-
-    .ledger-row.expanded .ledger-detail {
-      grid-template-rows: 1fr;
-    }
-
-    .ledger-detail-inner {
-      overflow: hidden;
-    }
-
-    .ledger-detail-box {
-      padding: 0 8px 20px 8px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .ledger-detail-box strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .ledger-empty {
-      padding: 36px 8px;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .menu-footnote {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    /* 2. Deep Forest Interactive Drink & Bite Finder */
-    .forest-band {
-      background-color: var(--forest);
-      color: var(--forest-ink);
-    }
-
-    .forest-band .section-intro {
-      color: var(--forest-muted);
-    }
-
-    .finder-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 52px;
-      align-items: start;
-    }
-
-    .finder-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-
-    .finder-group {
-      border: none;
-    }
-
-    .finder-group legend {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--forest-muted);
-      margin-bottom: 10px;
-    }
-
-    .forest-band .segmented {
-      background-color: var(--forest-elevated);
-      border-color: var(--forest-line);
-    }
-
-    .forest-band .segmented span {
-      color: var(--forest-muted);
-    }
-
-    .forest-band .segmented input[type="radio"]:checked + span {
-      background-color: var(--forest-accent);
-      color: var(--forest-accent-ink);
-      box-shadow: none;
-    }
-
-    .finder-result {
-      padding-left: 36px;
-      border-left: 1px solid var(--forest-line);
-      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
-    }
-
-    .finder-result.updating {
-      opacity: 0.4;
-      transform: translateY(4px);
-    }
-
-    .finder-label {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--forest-accent);
-      margin-bottom: 8px;
-    }
-
-    .finder-drink {
-      font-family: var(--font-display);
-      font-size: var(--text-heading);
-      font-weight: 700;
-      line-height: 1.12;
-      margin-bottom: 12px;
-    }
-
-    .finder-desc {
-      font-size: var(--text-body);
-      color: var(--forest-muted);
-      max-width: 48ch;
-      margin-bottom: 24px;
-    }
-
-    .finder-pairing {
-      padding-top: 20px;
-      border-top: 1px solid var(--forest-line);
-    }
-
-    .finder-pairing h3 {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--forest-ink);
-      margin: 4px 0 6px;
-    }
-
-    .finder-pairing p {
-      font-size: var(--text-sm);
-      color: var(--forest-muted);
-      max-width: 48ch;
-    }
-
-    /* 3. Asymmetric Editorial Story & Real Shop Showcase */
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-      margin-bottom: 56px;
-    }
-
-    .story-figure {
-      margin: 0;
-    }
-
-    .story-figure img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 14px;
-    }
-
-    .story-figure figcaption {
-      margin-top: 10px;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .story-prose p {
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-      max-width: 58ch;
-      margin-bottom: 18px;
-    }
-
-    .story-quote {
-      margin: 26px 0;
-      padding: 4px 0 4px 20px;
-      border-left: 2.5px solid var(--accent);
-    }
-
-    .story-quote p {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .story-quote cite {
-      font-style: normal;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .amenities-block {
-      padding-top: 40px;
-      border-top: 1px solid var(--line);
-    }
-
-    .amenities-block h3 {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .amenities-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px 28px;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    .amenities-list li {
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* 4. Interactive Community Reviews Spotlight */
-    .reviews-band {
-      background-color: var(--surface-alt);
-    }
-
-    .reviews-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .rating-summary {
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    .rating-summary strong {
-      color: var(--ink);
-    }
-
-    .review-stage {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--line);
-      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
-    }
-
-    .review-stage.updating {
-      opacity: 0.35;
-      transform: translateY(4px);
-    }
-
-    .review-quote {
-      font-family: var(--font-display);
-      font-size: var(--text-heading);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 38ch;
-      margin-bottom: 18px;
-    }
-
-    .review-attribution {
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .reviews-footer {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .review-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 22px;
-    }
-
-    /* 5. Visit, Live Hours & Official Links Directory */
-    .visit-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 48px;
-      align-items: start;
-      margin-bottom: 64px;
-    }
-
-    .visit-address {
-      font-size: var(--text-body);
-      color: var(--ink);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .visit-status {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--status-open);
-      margin-bottom: 22px;
-    }
-
-    .visit-status.closed {
-      color: var(--status-closed);
-    }
-
-    .hours-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 26px;
-    }
-
-    .hours-table th,
-    .hours-table td {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: var(--text-sm);
-      text-align: left;
-    }
-
-    .hours-table td:last-child {
-      text-align: right;
-      color: var(--ink-muted);
-    }
-
-    .hours-table tr.today td {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .hours-table tr.closed-day td:last-child {
-      color: var(--status-closed);
-    }
-
-    .visit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .map-embed {
-      width: 100%;
-      height: 410px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background-color: var(--surface-alt);
-    }
-
-    /* Official Links Directory (clean hairline rows) */
-    .links-section {
-      padding-top: 48px;
-      border-top: 1px solid var(--line);
-    }
-
-    .links-section h3 {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .links-directory {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 40px;
-      border-top: 1px solid var(--line);
-    }
-
-    .dir-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 4px;
-      border-bottom: 1px solid var(--line);
-      transition: background-color 180ms var(--ease-out);
-    }
-
-    .dir-row:hover {
-      background-color: color-mix(in srgb, var(--surface-alt) 50%, transparent);
-    }
-
-    .dir-row strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .dir-row span {
-      display: block;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .dir-arrow {
-      font-size: var(--text-body);
-      color: var(--accent);
-      flex-shrink: 0;
-      transition: transform 180ms var(--ease-out);
-    }
-
-    .dir-row:hover .dir-arrow {
-      transform: translate(2px, -2px);
-    }
-
-    /* Footer */
-    footer {
-      background-color: var(--forest);
-      color: var(--forest-muted);
-      padding: 52px 0;
-      font-size: var(--text-sm);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .footer-brand strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      color: var(--forest-ink);
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-nav a:hover {
-      color: var(--forest-ink);
-    }
-
-    /* Subtle Copy Feedback Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background-color: var(--ink);
-      color: var(--surface);
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Mobile & Tablet Responsiveness */
-    @media (max-width: 900px) {
-      .finder-layout,
-      .story-grid,
-      .visit-grid,
-      .ledger-detail-box,
-      .links-directory {
-        grid-template-columns: 1fr;
-      }
-
-      .finder-result {
-        padding-left: 0;
-        padding-top: 28px;
-        border-left: none;
-        border-top: 1px solid var(--forest-line);
-      }
-
-      .amenities-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .mobile-toggle {
-        display: inline-grid;
-      }
-    }
-
-    @media (max-width: 600px) {
-      section {
-        padding: 64px 0;
-      }
-
-      .container {
-        padding: 0 20px;
-      }
-
-      .hero {
-        min-height: 86dvh;
-        padding: 112px 0 52px;
-      }
-
-      .hero-crest {
-        width: 70px;
-        height: 70px;
-        margin-bottom: 18px;
-      }
-
-      .ledger-trigger {
-        grid-template-columns: minmax(0, 1fr) auto;
-        padding: 18px 4px;
-      }
-
-      .ledger-meta {
-        grid-column: 1 / 2;
-        text-align: left;
-        margin-top: 4px;
-      }
-
-      .ledger-plus {
-        grid-column: 2 / 3;
-        grid-row: 1 / 3;
-      }
-
-      .amenities-list {
-        grid-template-columns: 1fr;
-      }
-
-      .search-field {
-        max-width: 100%;
-      }
-
-      .map-embed {
-        height: 310px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-bar">
-      <a href="#" class="brand">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop official logo" class="brand-logo" />
-        <span class="brand-name">Village Coffee Shop</span>
-      </a>
+  <!-- Boot loader gated strictly on Beat-0 visible images -->
+  <div id="stage-loader" aria-hidden="true">
+    <img src="./assets/logo.svg" alt="" class="loader-crest" />
+  </div>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#menu">Menu</a>
-        <a href="#finder">Drink finder</a>
-        <a href="#story">Our story</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#visit">Visit &amp; hours</a>
-      </nav>
-
-      <div class="nav-controls">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <svg id="themeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <div class="mobile-drawer-inner">
-        <a href="#menu">Menu</a>
-        <a href="#finder">Drink finder</a>
-        <a href="#story">Our story</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#visit">Visit &amp; hours</a>
-        <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Facebook page</a>
-      </div>
+  <!-- Minimal bar-free corner header: hidden & inert at p = 0, revealed once scrolling starts -->
+  <header class="corner-header" id="cornerHeader" inert>
+    <a href="#top" class="corner-brand" id="returnTopBtn" aria-label="Village Coffee Shop, return to top">
+      <img src="./assets/logo.svg" alt="Village Coffee Shop logo" class="corner-logo" />
+      <span class="corner-wordmark">Village Coffee Shop</span>
+    </a>
+    <div class="corner-actions">
+      <button type="button" class="corner-btn corner-btn-ghost" data-open-dialog="menu-dialog">Menu</button>
+      <button type="button" class="corner-btn corner-btn-solid" data-open-dialog="visit-dialog">Visit &amp; Hours</button>
     </div>
   </header>
 
-  <main>
-    <!-- Full-bleed Photographic Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-media">
-        <img
-          src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg"
-          alt="Village Coffee Shop storefront on Main Street in Newtown, Ohio"
-        />
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
+  <!-- Fixed Full-Viewport 2.5D Parallax Stage -->
+  <main class="parallax-stage" id="parallaxStage" aria-label="Village Coffee Shop visual story">
+    <!-- SCENE 1: Opening Full-Bleed Main Street Cover (Z-sandwiched monumental title) -->
+    <section class="scene" id="scene-1" aria-label="Village Coffee Shop in Newtown, Ohio">
+      <div class="plane-stack">
+        <div class="plane z-scene" id="s1-scene">
+          <img src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg" alt="Village Coffee Shop storefront at 7397 Main St in Newtown, Ohio" />
+          <div class="scene-tone tone-cover" aria-hidden="true"></div>
+        </div>
 
-      <div class="container hero-content">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop crest" class="hero-crest" />
-        <h1>Fresh coffee and warm mornings in Newtown.</h1>
-        <p class="hero-copy">
-          Family-owned espresso bar, Lotus plant energy refreshers, and homemade all-day breakfast at 7397 Main St. Open Tuesday through Sunday.
-        </p>
-        <a href="#menu" class="cta-primary cta-warm">Explore the menu</a>
+        <!-- Monumental Cover Title sandwiched between z-scene (behind) and z-mid / z-near (in front) -->
+        <div class="cover-title-layer" id="s1-title">
+          <img src="./assets/logo.svg" alt="Village Coffee Shop crest" class="cover-crest" />
+          <h1 class="cover-title">VILLAGE<br />COFFEE</h1>
+          <p class="cover-sub">Main Street, Newtown, Ohio. Open Tuesday through Sunday.</p>
+        </div>
+
+        <div class="plane z-mid anchor-br" id="s1-mid">
+          <img src="./assets/layers/s1-mid.svg" alt="" aria-hidden="true" />
+        </div>
+
+        <div class="plane z-near" id="s1-near">
+          <img src="./assets/layers/s1-near.svg" alt="" aria-hidden="true" />
+        </div>
       </div>
     </section>
 
-    <!-- Elegant Interactive Menu Ledger -->
-    <section id="menu">
-      <div class="container">
-        <h2>What we serve on Main Street</h2>
-        <p class="section-intro">
-          Prepared fresh at the counter for dine-in or takeaway. Select a category below, filter by dietary preference, or tap any item for serving notes.
+    <!-- SCENE 2: Espresso Bar & Full-Flavor Craft -->
+    <section class="scene" id="scene-2" aria-label="Espresso bar and craft drinks">
+      <div class="plane-stack">
+        <div class="plane z-scene" id="s2-scene">
+          <img src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg" alt="Inside Village Coffee Shop espresso bar and chalkboard menu in Newtown" />
+          <div class="scene-tone tone-espresso" aria-hidden="true"></div>
+        </div>
+        <div class="plane z-mid anchor-br" id="s2-mid">
+          <img src="./assets/layers/s2-mid.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-near anchor-tr" id="s2-near">
+          <img src="./assets/layers/s2-near.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="copy-pocket pocket-tl" id="s2-copy">
+        <h2>Full-flavor coffee pulled to order</h2>
+        <p>
+          Start with a rich 20 oz house drip, a toasted Toffee Nut or Mocha latte, or a rotating Turtle Sundae and Banana Bread specialty. Dairy-free milks and spiced chai are always ready at the bar.
         </p>
+        <div class="copy-actions">
+          <button type="button" class="stage-cta" data-open-dialog="menu-dialog" data-menu-tab="Hot coffee &amp; espresso">Explore the menu</button>
+        </div>
+      </div>
+    </section>
 
-        <div class="menu-toolbar">
-          <div class="tab-strip-wrap">
-            <div class="tab-strip" role="tablist" aria-label="Menu categories" id="menuTabList">
-              <button class="menu-tab" role="tab" aria-selected="true" data-cat="Hot coffee &amp; espresso">Hot coffee &amp; espresso</button>
-              <button class="menu-tab" role="tab" aria-selected="false" data-cat="Cold craft &amp; Lotus">Cold craft &amp; Lotus</button>
-              <button class="menu-tab" role="tab" aria-selected="false" data-cat="Breakfast &amp; lunch">Breakfast &amp; lunch</button>
-              <button class="menu-tab" role="tab" aria-selected="false" data-cat="Bakery &amp; local market">Bakery &amp; local market</button>
-              <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-            </div>
+    <!-- SCENE 3: All-Day Kitchen, Lotus Plant Energy & Celiac-Friendly Care -->
+    <section class="scene" id="scene-3" aria-label="Homemade breakfast, lunch, and Lotus refreshers">
+      <div class="plane-stack">
+        <div class="plane z-scene" id="s3-scene">
+          <img src="./assets/layers/s3-scene.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-mid anchor-bl" id="s3-mid">
+          <img src="./assets/layers/s3-mid.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-near anchor-l" id="s3-near">
+          <img src="./assets/layers/s3-near.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="copy-pocket pocket-tr" id="s3-copy">
+        <h2>Homemade breakfast and Lotus refreshers</h2>
+        <p>
+          From piping-hot breakfast burritos, egg white mozzarella English muffins, and croissant BLTs to fruit smoothies and Lotus Plant Energy refreshers with real fruit puree. Celiac and gluten-free guests are looked after with genuine care.
+        </p>
+        <div class="copy-actions">
+          <button type="button" class="stage-cta" data-open-dialog="menu-dialog" data-menu-tab="Drink finder">Try the drink finder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Family Roots, Stained Glass & Local Newtown Makers -->
+    <section class="scene" id="scene-4" aria-label="Family roots and local Newtown makers">
+      <div class="plane-stack">
+        <div class="plane z-scene" id="s4-scene">
+          <img src="./assets/layers/s4-scene.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-mid anchor-br" id="s4-mid">
+          <img src="./assets/layers/s4-mid.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-near" id="s4-near">
+          <img src="./assets/layers/s4-near.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="copy-pocket pocket-tl" id="s4-copy">
+        <h2>Where regulars feel like family</h2>
+        <p>
+          "Our regulars come every day. They've watched me grow up; many of them are like family to the Village staff," shares manager Kendall Wright in Anderson City Lifestyle. Browse fresh bagged coffee, local honey, and Always Canning handmade jellies right inside Suite H.
+        </p>
+        <div class="copy-actions">
+          <button type="button" class="stage-cta" data-open-dialog="reviews-dialog">Read neighbor reviews</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Finale — Visit on Main Street, Live Hours & Official Links -->
+    <section class="scene" id="scene-5" aria-label="Visit Village Coffee Shop on Main Street">
+      <div class="plane-stack">
+        <div class="plane z-scene" id="s5-scene">
+          <img src="./assets/layers/s5-scene.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-mid anchor-br" id="s5-mid">
+          <img src="./assets/layers/s5-mid.svg" alt="" aria-hidden="true" />
+        </div>
+        <div class="plane z-near anchor-tr" id="s5-near">
+          <img src="./assets/layers/s5-near.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="copy-pocket pocket-finale" id="s5-copy">
+        <img src="./assets/logo.svg" alt="Village Coffee Shop official seal" class="finale-crest" />
+        <h2>Stop in on Main Street</h2>
+        <p class="finale-address">
+          7397 Main St, Suite H, Newtown, OH 45244 &middot; (513) 376-7152
+        </p>
+        <p class="finale-status" id="finaleStatus">Checking Newtown hours...</p>
+
+        <div class="finale-actions">
+          <button type="button" class="stage-cta" data-open-dialog="menu-dialog">Full menu &amp; finder</button>
+          <button type="button" class="stage-cta stage-cta-secondary" data-open-dialog="visit-dialog">Hours, map &amp; links</button>
+        </div>
+
+        <nav class="finale-links" aria-label="Official community links">
+          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer">Google Reviews (4.8)</a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer">Write a Review</a>
+          <a href="https://newtownohio.gov/local-business-directory/" target="_blank" rel="noopener noreferrer">Newtown Directory</a>
+          <a href="https://alwayscanning.com/" target="_blank" rel="noopener noreferrer">Always Canning</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- TRANSITION 2 -> 3: Solid Walnut Architectural Beam Wipe -->
+    <div class="transition-beam" id="t23-beam" aria-hidden="true">
+      <img src="./assets/layers/z-wipe.svg" alt="" />
+    </div>
+
+    <!-- TRANSITION 4 -> 5: Symmetrical Forest-Green Cafe Doors -->
+    <div class="transition-doors" id="t45-doors" aria-hidden="true">
+      <div class="door-half door-left" id="door-left">
+        <img src="./assets/layers/door-left.svg" alt="" />
+      </div>
+      <div class="door-half door-right" id="door-right">
+        <img src="./assets/layers/door-right.svg" alt="" />
+      </div>
+    </div>
+  </main>
+
+  <!-- Scroll Spacer Track (drives reversible scroll progress p from 0 to 1) -->
+  <div class="scroll-track" id="top" aria-hidden="true"></div>
+
+  <!-- MODAL 1: Interactive Menu Ledger & Drink Finder (Purely Informational — Zero Ordering) -->
+  <dialog class="modal-sheet" id="menu-dialog" aria-labelledby="menuDialogTitle">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <img src="./assets/logo.svg" alt="" class="modal-logo" />
+        <div>
+          <h2 id="menuDialogTitle">What we serve on Main Street</h2>
+          <p class="modal-sub">Counter service for dine-in or takeaway. Seasonal chalkboard specials rotate weekly.</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="tab-strip-wrap">
+        <div class="tab-strip" role="tablist" aria-label="Menu sections" id="menuTabList">
+          <button type="button" class="ledger-tab" role="tab" aria-selected="true" data-cat="Hot coffee &amp; espresso">Hot coffee &amp; espresso</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-cat="Cold craft &amp; Lotus">Cold craft &amp; Lotus</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-cat="Breakfast &amp; lunch">Breakfast &amp; lunch</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-cat="Bakery &amp; local market">Bakery &amp; local market</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-cat="Drink finder">Drink finder</button>
+          <span class="tab-indicator" id="menuTabIndicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Ledger Panel -->
+      <div id="menuLedgerPane">
+        <div class="ledger-controls">
+          <div class="segmented" role="radiogroup" aria-label="Dietary filter">
+            <label><input type="radio" name="dietFilter" value="all" checked /><span>All items</span></label>
+            <label><input type="radio" name="dietFilter" value="dairyFree" /><span>Dairy-free option</span></label>
+            <label><input type="radio" name="dietFilter" value="gf" /><span>Gluten-free friendly</span></label>
           </div>
-
-          <div class="menu-filters-row">
-            <div class="segmented" role="radiogroup" aria-label="Dietary filter">
-              <label>
-                <input type="radio" name="dietFilter" value="all" checked />
-                <span>All items</span>
-              </label>
-              <label>
-                <input type="radio" name="dietFilter" value="dairyFree" />
-                <span>Dairy-free option</span>
-              </label>
-              <label>
-                <input type="radio" name="dietFilter" value="gf" />
-                <span>Gluten-free friendly</span>
-              </label>
-            </div>
-
-            <div class="search-field">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="search" id="menuSearch" placeholder="Search drinks or food" aria-label="Search menu items" />
-            </div>
+          <div class="search-field">
+            <input type="search" id="menuSearch" placeholder="Search drinks or food" aria-label="Search menu items" />
           </div>
         </div>
 
         <div class="menu-ledger" id="menuLedger" role="tabpanel"></div>
-
-        <div class="menu-footnote">
-          <span>Seasonal lattes, cold brews, and counter pastries rotate weekly. Walk-in counter service only.</span>
-          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="text-link">See today&apos;s specials on Facebook &nearr;</a>
-        </div>
       </div>
-    </section>
 
-    <!-- Deep Forest Interactive Drink & Bite Finder -->
-    <section id="finder" class="forest-band">
-      <div class="container">
-        <h2>Find your next favorite pairing</h2>
-        <p class="section-intro">
-          Tell us what you are in the mood for and we will suggest a popular drink and kitchen pairing from our Newtown counter.
-        </p>
-
-        <div class="finder-layout">
+      <!-- Interactive Drink & Bite Finder Panel -->
+      <div id="drinkFinderPane" hidden>
+        <div class="finder-grid">
           <div class="finder-controls">
             <fieldset class="finder-group">
               <legend>Drink style</legend>
               <div class="segmented">
-                <label>
-                  <input type="radio" name="finderStyle" value="warm" checked />
-                  <span>Warm</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderStyle" value="iced" />
-                  <span>Iced</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderStyle" value="energy" />
-                  <span>Fruit energy</span>
-                </label>
+                <label><input type="radio" name="finderStyle" value="warm" checked /><span>Warm</span></label>
+                <label><input type="radio" name="finderStyle" value="iced" /><span>Iced</span></label>
+                <label><input type="radio" name="finderStyle" value="energy" /><span>Fruit energy</span></label>
               </div>
             </fieldset>
 
             <fieldset class="finder-group">
               <legend>Flavor mood</legend>
               <div class="segmented">
-                <label>
-                  <input type="radio" name="finderMood" value="sweet" checked />
-                  <span>Sweet &amp; cozy</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderMood" value="classic" />
-                  <span>Classic coffee</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderMood" value="tea" />
-                  <span>Chai &amp; fruit</span>
-                </label>
+                <label><input type="radio" name="finderMood" value="sweet" checked /><span>Sweet &amp; cozy</span></label>
+                <label><input type="radio" name="finderMood" value="classic" /><span>Classic coffee</span></label>
+                <label><input type="radio" name="finderMood" value="tea" /><span>Chai &amp; fruit</span></label>
               </div>
             </fieldset>
 
             <fieldset class="finder-group">
               <legend>Kitchen pairing</legend>
               <div class="segmented">
-                <label>
-                  <input type="radio" name="finderFood" value="breakfast" checked />
-                  <span>Hot breakfast</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderFood" value="bakery" />
-                  <span>Fresh bakery</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderFood" value="lunch" />
-                  <span>Lunch bite</span>
-                </label>
+                <label><input type="radio" name="finderFood" value="breakfast" checked /><span>Hot breakfast</span></label>
+                <label><input type="radio" name="finderFood" value="bakery" /><span>Fresh bakery</span></label>
+                <label><input type="radio" name="finderFood" value="lunch" /><span>Lunch bite</span></label>
               </div>
             </fieldset>
           </div>
 
           <div class="finder-result" id="finderResult" aria-live="polite">
-            <div class="finder-label" id="finderDrinkNote">Customer favorite</div>
-            <div class="finder-drink" id="finderDrinkTitle">Toffee Nut Latte</div>
-            <p class="finder-desc" id="finderDrinkDesc">
-              Smooth handcrafted espresso balanced with roasted toffee nut sweetness, available with dairy or plant-based milk.
-            </p>
-            <div class="finder-pairing">
-              <div class="finder-label">Suggested kitchen pairing</div>
-              <h3 id="finderFoodTitle">Homemade Breakfast Burrito</h3>
-              <p id="finderFoodDesc">
-                Served hot from our kitchen and brought directly to your table when ready.
-              </p>
+            <p class="finder-kicker" id="finderDrinkNote">Customer favorite</p>
+            <h3 id="finderDrinkTitle">Toffee Nut Latte</h3>
+            <p id="finderDrinkDesc">Smooth handcrafted espresso balanced with roasted toffee nut sweetness, available with dairy or plant-based milk.</p>
+            <div class="finder-pair-box">
+              <p class="finder-kicker">Suggested kitchen pairing</p>
+              <strong id="finderFoodTitle">Homemade Breakfast Burrito</strong>
+              <p id="finderFoodDesc">Made fresh in our kitchen and brought piping hot straight to your table.</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Asymmetric Editorial Story & Amenities -->
-    <section id="story">
-      <div class="container">
-        <h2>Family roots and stained glass on Main Street</h2>
-        <div class="story-grid">
-          <figure class="story-figure">
-            <img
-              src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg"
-              alt="Inside Village Coffee Shop showing the espresso bar and chalkboard menu"
-              loading="lazy"
-            />
-            <figcaption>Inside our Main Street shop: espresso bar, chalkboard specials, and cozy neighborhood seating.</figcaption>
-          </figure>
-
-          <div class="story-prose">
-            <p>
-              Village Coffee Shop is a family-owned gathering place in the heart of Newtown. Guests settle in beneath distinctive stained glass and warm coffee decor while drinks are crafted quickly and hot breakfast sandwiches are brought right to the table.
-            </p>
-            <blockquote class="story-quote">
-              <p>&ldquo;Our regulars come every day. They&apos;ve watched me grow up; many of them are like family to the Village staff.&rdquo;</p>
-              <cite>Kendall Wright, Manager, featured in Anderson City Lifestyle</cite>
-            </blockquote>
-            <p>
-              Alongside our espresso bar and all-day kitchen, you can pick up fresh bagged coffee, local honey, handmade gifts, and small-batch fresh jellies from local maker Always Canning right in Suite H.
-            </p>
-            <a href="https://citylifestyle.com/articles/coffee-lovers-guide" target="_blank" rel="noopener noreferrer" class="text-link">Read the Anderson City Lifestyle feature &nearr;</a>
-          </div>
-        </div>
-
-        <div class="amenities-block">
-          <h3>Good to know before you visit</h3>
-          <ul class="amenities-list">
-            <li>Free parking lot and Main Street parking</li>
-            <li>Indoor seating and dog-friendly outdoor patio</li>
-            <li>Free Wi-Fi and plenty of tables for laptop work</li>
-            <li>Celiac-conscious care and dairy-free milk options</li>
-            <li>Wheelchair accessible entrance, seating, and restroom</li>
-            <li>Family-friendly with high chairs and tap-to-pay</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Community Reviews Spotlight -->
-    <section id="reviews" class="reviews-band">
-      <div class="container">
-        <div class="reviews-head">
-          <div>
-            <h2>Loved by Newtown neighbors</h2>
-            <p class="rating-summary">
-              Rated <strong>4.8 out of 5</strong> across 260+ Google reviews and <strong>5.0</strong> on Facebook. Ranked #1 cafe in Newtown.
-            </p>
-          </div>
-        </div>
-
-        <div class="tab-strip-wrap">
-          <div class="tab-strip" role="tablist" aria-label="Review highlights" id="reviewTabList">
-            <button class="menu-tab" role="tab" aria-selected="true" data-review="0">Celiac-friendly care</button>
-            <button class="menu-tab" role="tab" aria-selected="false" data-review="1">Lattes &amp; muffins</button>
-            <button class="menu-tab" role="tab" aria-selected="false" data-review="2">Hot breakfast &amp; decor</button>
-            <button class="menu-tab" role="tab" aria-selected="false" data-review="3">Full-flavor house coffee</button>
-            <span class="tab-indicator" id="reviewIndicator" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <div class="review-stage" id="reviewStage" aria-live="polite">
-          <blockquote class="review-quote" id="reviewQuote">
-            &ldquo;The food and coffee has always been amazing, especially for my celiac wife. They were so kind and on top of it. We come here every week and stuff like this is exactly why.&rdquo;
-          </blockquote>
-          <p class="review-attribution" id="reviewAttr">5 out of 5 on Google, weekly Newtown regular</p>
-        </div>
-
-        <div class="reviews-footer">
-          <a
-            href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta-primary"
-          >
-            Write a Google review
-          </a>
-          <div class="review-links">
-            <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="text-link">Read all Google reviews &nearr;</a>
-            <a href="https://www.facebook.com/villagecoffeenewtown/reviews" target="_blank" rel="noopener noreferrer" class="text-link">Read Facebook reviews &nearr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Visit, Live Hours & Official Links Directory -->
-    <section id="visit">
-      <div class="container">
-        <h2>Visit us in Newtown</h2>
-        <div class="visit-grid">
-          <div>
-            <p class="visit-address">7397 Main St, Suite H, Newtown, OH 45244</p>
-            <p class="visit-status" id="visitStatus">Checking current Newtown hours...</p>
-
-            <table class="hours-table" aria-label="Weekly shop hours">
-              <tbody id="hoursBody"></tbody>
-            </table>
-
-            <div class="visit-actions">
-              <a
-                href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cta-primary"
-              >
-                Get directions
-              </a>
-              <button type="button" class="text-link" id="copyAddressBtn">Copy address</button>
-              <a href="tel:+15133767152" class="text-link">Call (513) 376-7152</a>
-            </div>
-          </div>
-
-          <iframe
-            class="map-embed"
-            title="Map showing Village Coffee Shop at 7397 Main St, Newtown, Ohio"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Village%20Coffee%20Shop,%207397%20Main%20St,%20Newtown,%20OH%2045244&t=&z=15&ie=UTF8&iwloc=&output=embed"
-          ></iframe>
-        </div>
-
-        <div class="links-section">
-          <h3>Connect with Village Coffee Shop online</h3>
-          <div class="links-directory">
-            <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Facebook</strong>
-                <span>Daily specials, seasonal drinks, bakery drops, and holiday hours</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Instagram (@VillageCoffeeNewtown)</strong>
-                <span>Photos of lattes, Lotus refreshers, and homemade treats</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Google Maps &amp; Reviews</strong>
-                <span>4.8 rating from 260+ visitors, photos, and directions</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Write a Google Review</strong>
-                <span>Share feedback on your coffee, breakfast, or visit</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a href="https://newtownohio.gov/local-business-directory/" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Village of Newtown Directory</strong>
-                <span>Official local business listing for Newtown, Ohio</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a href="https://alwayscanning.com/" target="_blank" rel="noopener noreferrer" class="dir-row">
-              <div>
-                <strong>Always Canning (Local Partner)</strong>
-                <span>Handmade fresh jellies stocked in-store at 7397 Main St, Suite H</span>
-              </div>
-              <span class="dir-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop logo" class="brand-logo" />
-        <div>
-          <strong>Village Coffee Shop</strong>
-          <span>7397 Main St, Suite H, Newtown, OH 45244 &middot; (513) 376-7152</span>
-        </div>
-      </div>
-
-      <div class="footer-nav">
-        <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer">Google Reviews</a>
-        <a href="tel:+15133767152">Call Shop</a>
+      <div class="modal-foot-note">
+        <span>Walk-in counter service only. Check Facebook for today's rotating specials and fresh bakery drops.</span>
+        <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="modal-ext-link">Open Facebook page</a>
       </div>
     </div>
-  </footer>
+  </dialog>
+
+  <!-- MODAL 2: Visit, Live Hours, Map, Amenities & Official Links -->
+  <dialog class="modal-sheet" id="visit-dialog" aria-labelledby="visitDialogTitle">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <img src="./assets/logo.svg" alt="" class="modal-logo" />
+        <div>
+          <h2 id="visitDialogTitle">Visit Village Coffee Shop</h2>
+          <p class="modal-sub">7397 Main St, Suite H, Newtown, OH 45244 &middot; (513) 376-7152</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close visit details">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="visit-modal-grid">
+        <div>
+          <p class="visit-status-line" id="modalVisitStatus">Checking Newtown hours...</p>
+          <table class="hours-table" aria-label="Weekly shop hours">
+            <tbody id="hoursBody"></tbody>
+          </table>
+          <div class="visit-btn-row">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="modal-primary-btn">Get directions</a>
+            <button type="button" class="modal-secondary-btn" id="copyAddressBtn">Copy address</button>
+            <a href="tel:+15133767152" class="modal-secondary-btn">Call shop</a>
+          </div>
+        </div>
+
+        <iframe
+          class="modal-map"
+          title="Map showing Village Coffee Shop at 7397 Main St, Newtown, Ohio"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Village%20Coffee%20Shop,%207397%20Main%20St,%20Newtown,%20OH%2045244&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        ></iframe>
+      </div>
+
+      <div class="modal-section-divider">
+        <h3>Good to know before you visit</h3>
+        <ul class="amenities-grid">
+          <li>Free parking lot and Main Street parking</li>
+          <li>Indoor seating and dog-friendly outdoor patio</li>
+          <li>Free Wi-Fi and tables for laptop work</li>
+          <li>Celiac-conscious care and dairy-free milks</li>
+          <li>Wheelchair accessible entrance and seating</li>
+          <li>Family-friendly with high chairs and tap-to-pay</li>
+        </ul>
+      </div>
+
+      <div class="modal-section-divider">
+        <h3>Official pages &amp; local links</h3>
+        <div class="links-directory">
+          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Facebook</strong><span>Daily specials, bakery drops, and holiday hours</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Instagram (@VillageCoffeeNewtown)</strong><span>Specialty drinks, Lotus refreshers, and shop photos</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Google Maps &amp; Reviews</strong><span>4.8 rating from 260+ visitors, photos, and directions</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Write a Google Review</strong><span>Share feedback on your coffee or breakfast visit</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://newtownohio.gov/local-business-directory/" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Village of Newtown Directory</strong><span>Official Newtown local business listing</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://alwayscanning.com/" target="_blank" rel="noopener noreferrer" class="dir-row">
+            <div><strong>Always Canning (Local Partner)</strong><span>Handmade fresh jellies stocked in Suite H</span></div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Community Reviews Spotlight -->
+  <dialog class="modal-sheet modal-compact" id="reviews-dialog" aria-labelledby="reviewsDialogTitle">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <img src="./assets/logo.svg" alt="" class="modal-logo" />
+        <div>
+          <h2 id="reviewsDialogTitle">Loved by Newtown neighbors</h2>
+          <p class="modal-sub">Rated 4.8 out of 5 across 260+ Google reviews and 5.0 on Facebook.</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close reviews">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="tab-strip-wrap">
+        <div class="tab-strip" role="tablist" aria-label="Review highlights" id="reviewTabList">
+          <button type="button" class="ledger-tab" role="tab" aria-selected="true" data-review="0">Celiac-friendly care</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-review="1">Lattes &amp; muffins</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-review="2">Hot breakfast &amp; decor</button>
+          <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-review="3">House drip coffee</button>
+          <span class="tab-indicator" id="reviewTabIndicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="review-spotlight" id="reviewSpotlight" aria-live="polite">
+        <blockquote id="reviewQuote">
+          "The food and coffee has always been amazing, especially for my celiac wife. They were so kind and on top of it. We come here every week and stuff like this is exactly why."
+        </blockquote>
+        <p id="reviewAttr">5 out of 5 on Google, weekly Newtown regular</p>
+      </div>
+
+      <div class="visit-btn-row">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="modal-primary-btn">Write a Google review</a>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="modal-secondary-btn">All Google reviews</a>
+        <a href="https://www.facebook.com/villagecoffeenewtown/reviews" target="_blank" rel="noopener noreferrer" class="modal-secondary-btn">Facebook reviews</a>
+      </div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const SHOP_HOURS = [
-      { day: 'Sunday', open: 7.5, close: 15, label: '7:30 AM to 3:00 PM' },
-      { day: 'Monday', open: null, close: null, label: 'Closed' },
-      { day: 'Tuesday', open: 6.5, close: 15, label: '6:30 AM to 3:00 PM' },
-      { day: 'Wednesday', open: 6.5, close: 15, label: '6:30 AM to 3:00 PM' },
-      { day: 'Thursday', open: 6.5, close: 15, label: '6:30 AM to 3:00 PM' },
-      { day: 'Friday', open: 6.5, close: 15, label: '6:30 AM to 3:00 PM' },
-      { day: 'Saturday', open: 7, close: 15, label: '7:00 AM to 3:00 PM' }
-    ];
-
-    const MENU_DATA = [
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Fresh Brewed House Coffee',
-        summary: 'Full-flavored drip coffee brewed fresh every morning, available in generous cup sizes up to 20 oz.',
-        meta: 'Popular',
-        note: 'Frequently praised by regulars for rich, never-watered-down flavor and fair local pricing (20 oz around $3.50).',
-        pairing: 'Homemade Blueberry Muffin or Sausage, Egg & Cheese English Muffin.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Toffee Nut & Vanilla Lattes',
-        summary: 'Smooth handcrafted espresso lattes balanced with warm toffee nut or classic vanilla.',
-        meta: 'Popular · Dairy-free option',
-        note: 'Served hot or iced with dairy or plant-based milk alternatives on request.',
-        pairing: 'Moist homemade blueberry muffin.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Mocha Latte',
-        summary: 'Rich espresso melted with chocolate and velvety steamed milk.',
-        meta: 'Popular · Dairy-free option',
-        note: 'A standout among Newtown locals who prefer balanced sweetness without syrupy aftertaste.',
-        pairing: 'Bacon, Egg & Cheese Croissant.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Turtle Sundae & Banana Bread Specialties',
-        summary: 'Rotating bakery-inspired and dessert-style signature coffee drinks crafted to order.',
-        meta: 'House specialty',
-        note: 'Ask at the counter or check Facebook for the current seasonal rotation on the chalkboard.',
-        pairing: 'Egg White, Tomato & Mozzarella English Muffin.',
-        dairyFree: true,
-        gf: false
-      },
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Spiced Chai Latte & Loose-Leaf Tea',
-        summary: 'Aromatic chai latte (regular or dirty with espresso) alongside a curated hot tea selection.',
-        meta: 'Dairy-free & GF option',
-        note: 'Great cozy alternative to drip coffee, customizable with plant-based milks.',
-        pairing: 'Cheese Croissant.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Hot coffee & espresso',
-        name: 'Classic Espresso Bar',
-        summary: 'Hand-pulled espresso, Americanos, cappuccinos, and cortados made fresh at the bar.',
-        meta: 'Dairy-free & GF',
-        note: 'Prepared promptly even during busy morning rushes on Main Street.',
-        pairing: 'Toasted Breakfast Bagel.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Cold craft & Lotus',
-        name: 'Lotus Plant Energy Refreshers',
-        summary: 'Bright, plant-based Lotus Energy drinks blended with real fruit puree over ice.',
-        meta: 'Popular · Dairy-free & GF',
-        note: 'A signature warm-weather favorite featured on our storefront banner with rotating fruit combinations.',
-        pairing: 'Croissant BLT or Chicken Salad Sandwich.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Cold craft & Lotus',
-        name: 'Iced Lattes & Cold Brew',
-        summary: 'Crisp iced coffee, cold brew, and seasonal flavored cold creations made to your sweetness level.',
-        meta: 'Dairy-free & GF option',
-        note: 'Customize sweetness and milk choice right at the counter.',
-        pairing: 'Homemade Breakfast Burrito.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Cold craft & Lotus',
-        name: 'Nourishing Fruit Smoothies',
-        summary: 'Freshly blended fruit smoothies crafted to order for a refreshing caffeine-free boost.',
-        meta: 'Caffeine-free · GF',
-        note: 'Family-friendly favorite for kids, afternoon stops, and sunny patio visits.',
-        pairing: 'Ham & Cheese Sandwich.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Cold craft & Lotus',
-        name: 'Iced Chai & Iced Teas',
-        summary: 'Chilled spiced chai lattes and crisp brewed iced teas over crystal ice.',
-        meta: 'Dairy-free & GF',
-        note: 'Refreshing afternoon choice while working on free Wi-Fi or relaxing outside.',
-        pairing: 'Daily counter pastry.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Breakfast & lunch',
-        name: 'Homemade Breakfast Burritos',
-        summary: 'Warm, hearty breakfast burritos made fresh and served all day.',
-        meta: 'Most mentioned favorite',
-        note: 'One of the most frequently praised menu items across Newtown customer reviews. Brought hot to your table.',
-        pairing: 'Fresh Brewed House Coffee or Iced Latte.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Breakfast & lunch',
-        name: 'Egg White, Tomato & Mozzarella English Muffin',
-        summary: 'Savory egg whites with ripe tomato and melted mozzarella on a piping-hot toasted English muffin.',
-        meta: 'Popular',
-        note: 'Praised by visitors for arriving piping hot with bright, balanced flavor.',
-        pairing: 'Turtle Sundae Coffee or Vanilla Latte.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Breakfast & lunch',
-        name: 'Sausage or Bacon, Egg & Cheese Sandwiches',
-        summary: 'Classic hot breakfast sandwiches built on toasted English muffins, buttery croissants, or bagels.',
-        meta: 'Served all day',
-        note: 'Made fresh to order for dine-in or quick takeaway on your commute.',
-        pairing: 'Mocha Latte or House Coffee.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Breakfast & lunch',
-        name: 'Croissant BLT',
-        summary: 'Crisp bacon, lettuce, and tomato stacked on a flaky croissant for an easy midday lunch.',
-        meta: 'Lunch favorite',
-        note: 'Served alongside our all-day menu at welcoming neighborhood prices.',
-        pairing: 'Lotus Plant Energy Refresher.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Breakfast & lunch',
-        name: 'Homemade Chicken Salad & Ham & Cheese',
-        summary: 'Fresh lunch sandwiches made in-house for unhurried midday catch-ups on Main Street.',
-        meta: 'Lunch staple',
-        note: 'Ask at the counter about bread choices and gluten-free friendly adaptations.',
-        pairing: 'Iced Tea or Fruit Smoothie.',
-        dairyFree: false,
-        gf: true
-      },
-      {
-        cat: 'Bakery & local market',
-        name: 'Homemade Blueberry Muffins',
-        summary: 'Moist, tender bakery-style blueberry muffins baked fresh and stocked in the front case.',
-        meta: 'Popular',
-        note: 'A top repeat order alongside morning lattes and drip coffee.',
-        pairing: 'Toffee Nut Latte.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Bakery & local market',
-        name: 'Cheese Croissants & Daily Baked Goods',
-        summary: 'Flaky cheese croissants and rotating homemade pastries displayed daily at the counter.',
-        meta: 'Rotates daily',
-        note: 'Follow our Facebook page to see fresh bakery drops before they sell out.',
-        pairing: 'Spiced Chai Latte.',
-        dairyFree: false,
-        gf: false
-      },
-      {
-        cat: 'Bakery & local market',
-        name: 'Celiac & Gluten-Free Friendly Options',
-        summary: 'Dedicated attention to gluten-free and celiac needs across drinks and select kitchen items.',
-        meta: 'Gluten-free friendly',
-        note: 'Weekly regulars with celiac sensitivities highlight our staff for careful, attentive service.',
-        pairing: 'Any espresso drink, Lotus Refresher, or smoothie.',
-        dairyFree: true,
-        gf: true
-      },
-      {
-        cat: 'Bakery & local market',
-        name: 'Always Canning Jellies, Bagged Coffee & Local Honey',
-        summary: 'Take-home local goods including Always Canning handmade fresh jellies, bagged coffee, honey, and seasonal gifts.',
-        meta: 'Local Newtown makers',
-        note: 'Browse our market shelves right inside Suite H while waiting for your drink.',
-        pairing: 'A thoughtful gift to bring home from Newtown.',
-        dairyFree: true,
-        gf: true
-      }
-    ];
-
-    const REVIEWS = [
-      {
-        quote: '"The food and coffee has always been amazing, especially for my celiac wife. They were so kind and on top of it. We come here every week and stuff like this is exactly why."',
-        attr: '5 out of 5 on Google, weekly Newtown regular'
-      },
-      {
-        quote: '"Toffee Nut latte was perfect and the blueberry muffin was delicious, moist, and tasty. I will be back for sure next time I am on the Eastside."',
-        attr: '5 out of 5 on Google, first-time Eastside visitor'
-      },
-      {
-        quote: '"Great atmosphere with fun coffee decor, great coffee, and delicious sandwiches. The egg white, tomato, and mozzarella English muffin came out piping hot, and the Turtle Sundae coffee was just as yummy."',
-        attr: '5 out of 5 on Google, local guide'
-      },
-      {
-        quote: '"What a nice cozy place. The ladies working the counter were sweet and accommodating. I like full-flavor hot coffee, not light brown water, and $3.50 for a 20 oz has my business."',
-        attr: '5 out of 5 on Google, morning coffee regular'
-      }
-    ];
-
-    const state = {
-      activeCat: 'Hot coffee & espresso',
-      diet: 'all',
-      search: '',
-      expandedItem: null,
-      finder: { style: 'warm', mood: 'sweet', food: 'breakfast' },
-      reviewIdx: 0
-    };
-
-    /* Theme Toggle */
-    const htmlEl = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const themeSvg = document.getElementById('themeSvg');
-
-    function applyTheme(theme) {
-      htmlEl.setAttribute('data-theme', theme);
-      localStorage.setItem('vcs-theme', theme);
-      themeSvg.innerHTML = theme === 'dark'
-        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
-        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-    }
-    applyTheme(localStorage.getItem('vcs-theme') || 'light');
-
-    themeToggle.addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-    });
-
-    /* Sticky Header Scroll Separation & Mobile Drawer */
-    const header = document.getElementById('siteHeader');
-    const mobileToggle = document.getElementById('mobileToggle');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-
-    function syncHeaderScroll() {
-      header.classList.toggle('scrolled', window.scrollY > 44);
-    }
-    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
-    syncHeaderScroll();
-
-    mobileToggle.addEventListener('click', () => {
-      const open = !mobileDrawer.classList.contains('open');
-      mobileDrawer.classList.toggle('open', open);
-      header.classList.toggle('menu-open', open);
-      mobileToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        header.classList.remove('menu-open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    /* Animated Sliding Underline Helper for Elegant Tabs */
-    function positionIndicator(tabListEl, indicatorEl) {
-      const activeTab = tabListEl.querySelector('[aria-selected="true"]');
-      if (!activeTab) return;
-      indicatorEl.style.width = `${activeTab.offsetWidth}px`;
-      indicatorEl.style.transform = `translateX(${activeTab.offsetLeft}px)`;
-    }
-
-    /* Interactive Menu Ledger */
-    const menuTabList = document.getElementById('menuTabList');
-    const tabIndicator = document.getElementById('tabIndicator');
-    const menuLedger = document.getElementById('menuLedger');
-    const menuSearch = document.getElementById('menuSearch');
-
-    function renderMenu() {
-      const query = state.search.trim().toLowerCase();
-      const items = MENU_DATA.filter(item => {
-        if (!query && item.cat !== state.activeCat) return false;
-        if (state.diet === 'dairyFree' && !item.dairyFree) return false;
-        if (state.diet === 'gf' && !item.gf) return false;
-        if (query) {
-          const hay = `${item.name} ${item.summary} ${item.note} ${item.cat}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      if (!items.length) {
-        menuLedger.innerHTML = '<div class="ledger-empty">No menu items match that filter. Try switching categories or clearing your search.</div>';
-        return;
-      }
-
-      menuLedger.innerHTML = items.map(item => {
-        const isExpanded = state.expandedItem === item.name;
-        return `
-          <div class="ledger-row ${isExpanded ? 'expanded' : ''}">
-            <button type="button" class="ledger-trigger" aria-expanded="${isExpanded}" data-item="${item.name.replace(/"/g, '&quot;')}">
-              <span>
-                <span class="ledger-title">${item.name}</span>
-                <span class="ledger-summary">${item.summary}</span>
-              </span>
-              <span class="ledger-meta">${query ? item.cat : item.meta}</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="ledger-detail">
-              <div class="ledger-detail-inner">
-                <div class="ledger-detail-box">
-                  <div><strong>Counter note:</strong> ${item.note}</div>
-                  <div><strong>Great paired with:</strong> ${item.pairing}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      menuLedger.querySelectorAll('.ledger-trigger').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const name = btn.dataset.item;
-          state.expandedItem = state.expandedItem === name ? null : name;
-          renderMenu();
-        });
-      });
-    }
-
-    menuTabList.querySelectorAll('.menu-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        menuTabList.querySelectorAll('.menu-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-        state.activeCat = tab.dataset.cat;
-        state.search = '';
-        menuSearch.value = '';
-        state.expandedItem = null;
-        positionIndicator(menuTabList, tabIndicator);
-        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        renderMenu();
-      });
-    });
-
-    document.querySelectorAll('input[name="dietFilter"]').forEach(radio => {
-      radio.addEventListener('change', () => {
-        state.diet = radio.value;
-        state.expandedItem = null;
-        renderMenu();
-      });
-    });
-
-    menuSearch.addEventListener('input', () => {
-      state.search = menuSearch.value;
-      state.expandedItem = null;
-      renderMenu();
-    });
-
-    /* Interactive Drink & Bite Finder */
-    const finderResult = document.getElementById('finderResult');
-
-    function updateFinder() {
-      const { style, mood, food } = state.finder;
-      let drink = {
-        note: 'Customer favorite',
-        title: 'Toffee Nut Latte',
-        desc: 'Smooth handcrafted espresso balanced with roasted toffee nut sweetness, available with dairy or plant-based milk.'
-      };
-
-      if (style === 'energy') {
-        drink = {
-          note: 'Plant-based refresher',
-          title: 'Lotus Plant Energy Refresher',
-          desc: 'Made with Lotus Plant Energy and real fruit puree over ice. Bright, dairy-free, and naturally gluten-free.'
-        };
-      } else if (mood === 'tea') {
-        drink = style === 'iced'
-          ? {
-              note: 'Caffeine-free or lightly spiced',
-              title: 'Nourishing Fruit Smoothie or Iced Chai',
-              desc: 'Choose a freshly blended fruit smoothie for a cool pick-me-up, or an iced spiced chai latte with plant milk.'
-            }
-          : {
-              note: 'Warm & aromatic',
-              title: 'Spiced Chai Latte (Regular or Dirty)',
-              desc: 'Fragrant spiced chai steamed smooth. Ask for an espresso shot if you want a dirty chai.'
-            };
-      } else if (mood === 'classic') {
-        drink = style === 'iced'
-          ? {
-              note: 'Crisp & bold',
-              title: 'Cold Brew or Iced Coffee',
-              desc: 'Smooth, full-bodied cold coffee tailored to your exact sweetness and milk preference at the counter.'
-            }
-          : {
-              note: 'Newtown morning staple',
-              title: 'Fresh Brewed House Coffee (up to 20 oz)',
-              desc: 'Bold, full-flavored drip coffee brewed fresh every morning and praised by regulars for real richness and fair pricing.'
-            };
-      } else if (style === 'iced') {
-        drink = {
-          note: 'Sweet & chilled',
-          title: 'Iced Mocha or Turtle Sundae Coffee',
-          desc: 'Rich chocolate and specialty sweetness poured over ice, customizable with lactose-free or plant-based milks.'
-        };
-      } else {
-        drink = {
-          note: 'Bakery-inspired favorite',
-          title: 'Banana Bread Latte or Mocha Latte',
-          desc: 'Cozy espresso favorites that Newtown locals rave about. Ask what seasonal flavor is featured on today\'s board.'
-        };
-      }
-
-      const foods = {
-        breakfast: {
-          title: 'Homemade Breakfast Burrito or Egg White English Muffin',
-          desc: 'Made fresh in our kitchen and brought piping hot straight to your table.'
-        },
-        bakery: {
-          title: 'Homemade Blueberry Muffin or Cheese Croissant',
-          desc: 'Moist, tender counter bakes made fresh. Ask our staff about current gluten-free options too.'
-        },
-        lunch: {
-          title: 'Croissant BLT or Homemade Chicken Salad Sandwich',
-          desc: 'Fresh, reasonably priced midday sandwiches available alongside our all-day menu.'
-        }
-      };
-
-      finderResult.classList.add('updating');
-      setTimeout(() => {
-        document.getElementById('finderDrinkNote').textContent = drink.note;
-        document.getElementById('finderDrinkTitle').textContent = drink.title;
-        document.getElementById('finderDrinkDesc').textContent = drink.desc;
-        document.getElementById('finderFoodTitle').textContent = foods[food].title;
-        document.getElementById('finderFoodDesc').textContent = foods[food].desc;
-        finderResult.classList.remove('updating');
-      }, 130);
-    }
-
-    document.querySelectorAll('input[name="finderStyle"]').forEach(r => r.addEventListener('change', () => { state.finder.style = r.value; updateFinder(); }));
-    document.querySelectorAll('input[name="finderMood"]').forEach(r => r.addEventListener('change', () => { state.finder.mood = r.value; updateFinder(); }));
-    document.querySelectorAll('input[name="finderFood"]').forEach(r => r.addEventListener('change', () => { state.finder.food = r.value; updateFinder(); }));
-
-    /* Interactive Review Spotlight Tabs */
-    const reviewTabList = document.getElementById('reviewTabList');
-    const reviewIndicator = document.getElementById('reviewIndicator');
-    const reviewStage = document.getElementById('reviewStage');
-
-    reviewTabList.querySelectorAll('.menu-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        reviewTabList.querySelectorAll('.menu-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-        state.reviewIdx = Number(tab.dataset.review);
-        positionIndicator(reviewTabList, reviewIndicator);
-        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        reviewStage.classList.add('updating');
-        setTimeout(() => {
-          document.getElementById('reviewQuote').textContent = REVIEWS[state.reviewIdx].quote;
-          document.getElementById('reviewAttr').textContent = REVIEWS[state.reviewIdx].attr;
-          reviewStage.classList.remove('updating');
-        }, 130);
-      });
-    });
-
-    /* Live Newtown, OH Open/Closed Status & Weekly Hours */
-    function updateHours() {
-      const now = new Date();
-      const nyDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-      const dayIdx = nyDate.getDay();
-      const hourDecimal = nyDate.getHours() + nyDate.getMinutes() / 60;
-      const today = SHOP_HOURS[dayIdx];
-      const isOpen = today.open !== null && hourDecimal >= today.open && hourDecimal < today.close;
-
-      let statusMsg = '';
-      if (isOpen) {
-        statusMsg = `Open now in Newtown until 3:00 PM Eastern (${today.label})`;
-      } else if (today.open !== null && hourDecimal < today.open) {
-        const openAt = today.label.split(' to ')[0];
-        statusMsg = `Closed right now. Opens today at ${openAt} Eastern.`;
-      } else {
-        for (let offset = 1; offset <= 7; offset++) {
-          const nextDay = SHOP_HOURS[(dayIdx + offset) % 7];
-          if (nextDay.open !== null) {
-            const openAt = nextDay.label.split(' to ')[0];
-            statusMsg = offset === 1
-              ? `Closed right now. Opens tomorrow at ${openAt} Eastern.`
-              : `Closed right now. Opens ${nextDay.day} at ${openAt} Eastern.`;
-            break;
-          }
-        }
-      }
-
-      const statusEl = document.getElementById('visitStatus');
-      statusEl.textContent = statusMsg;
-      statusEl.classList.toggle('closed', !isOpen);
-
-      const order = [1, 2, 3, 4, 5, 6, 0];
-      document.getElementById('hoursBody').innerHTML = order.map(idx => {
-        const row = SHOP_HOURS[idx];
-        const isToday = idx === dayIdx;
-        const isClosed = row.open === null;
-        return `
-          <tr class="${isToday ? 'today' : ''} ${isClosed ? 'closed-day' : ''}">
-            <td>${row.day}${isToday ? ' (Today)' : ''}</td>
-            <td>${row.label}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-    updateHours();
-    setInterval(updateHours, 60000);
-
-    /* Copy Address */
-    let toastTimer;
-    function showToast(message) {
-      const el = document.getElementById('toast');
-      el.textContent = message;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-    }
-
-    document.getElementById('copyAddressBtn').addEventListener('click', async () => {
-      const address = '7397 Main St, Suite H, Newtown, OH 45244';
-      try {
-        await navigator.clipboard.writeText(address);
-        showToast('Address copied to clipboard');
-      } catch {
-        showToast(address);
-      }
-    });
-
-    /* Initialize & Recalculate Tab Indicators on Resize / Font Load */
-    renderMenu();
-    function syncAllIndicators() {
-      positionIndicator(menuTabList, tabIndicator);
-      positionIndicator(reviewTabList, reviewIndicator);
-    }
-    window.addEventListener('resize', syncAllIndicators);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncAllIndicators);
-    }
-    requestAnimationFrame(syncAllIndicators);
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>

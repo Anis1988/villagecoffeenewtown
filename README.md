@@ -1,12 +1,18 @@
-# Village Coffee Shop — Newtown, OH
+# Village Coffee Shop — Newtown, Ohio
 
-Modern informational showcase website for **Village Coffee Shop** (`7397 Main St, Suite H, Newtown, OH 45244`).
+Scroll-driven 5-scene multi-plane 2.5D parallax showcase for **Village Coffee Shop** (`7397 Main St, Suite H, Newtown, OH 45244`).
 
-## Features
-- **Official Circular Logo** — Cropped and circularly masked from the Village Coffee Shop Facebook emblem into `assets/logo.svg` (used in the navbar, hero showcase, footer, and browser favicon).
-- **Purely Informational Showcase** — No checkout, cart, or online ordering; focused on what the shop offers, live hours, community reviews, and official links.
-- **Verified Shop Details** — Real Newtown hours (`Mon: Closed`, `Tue–Fri: 6:30 AM – 3 PM`, `Sat: 7 AM – 3 PM`, `Sun: 7:30 AM – 3 PM`), real storefront & interior photos, Lotus Plant Energy Refreshers, homemade breakfast/lunch/bakery offerings, and local goods.
-- **Community & Review Links** — Direct links to Facebook (`facebook.com/villagecoffeenewtown`), Instagram (`@VillageCoffeeNewtown`), Google Reviews, Write a Google Review, Google Maps Directions, direct phone, and the Village of Newtown Directory.
+## Architecture & Highlights
+- **5 Multi-Plane 2.5D Parallax Scenes (`z-scene` + `z-mid` + `z-near`):**
+  1. **Opening Cover** — Full-bleed Main Street storefront with zero top chrome at `p = 0` and monumental Z-sandwiched cover typography layered behind the foreground walnut patio table and overhanging botanical awning.
+  2. **Espresso Bar & Craft** — Real interior espresso bar photo layered behind a walnut counter and brass pendant lamp, entered by zooming past the cover's parting foliage with selective optical defocus.
+  3. **All-Day Kitchen & Lotus Refreshers** — Entered via a one-way solid walnut architectural beam clip wipe, showcasing homemade breakfast burritos, toasted English muffin sandwiches, Lotus Plant Energy refreshers, and celiac-friendly care.
+  4. **Family Roots & Local Makers** — Entered via a smooth upward camera tilt, featuring manager Kendall Wright's *Anderson City Lifestyle* quote alongside fresh bagged coffee, local honey, and **Always Canning** handmade jellies stocked in Suite H.
+  5. **Visit, Live Hours & Official Links Finale** — Entered through symmetrical parting forest-green café doors, revealing your official circular logo, live Eastern Time status, and quick community links.
+- **Interactive Native `<dialog>` Modals (Informational Only, Zero Ordering):**
+  - **Menu Ledger & Drink Finder** — Sliding-underline category tabs, segmented dietary filters (`All items`, `Dairy-free option`, `Gluten-free friendly`), search, expandable counter notes/pairings, and the 3-step Drink & Bite Finder.
+  - **Visit & Hours Modal** — Live Newtown open/closed telemetry, verified weekly hours, embedded Google Map, copy-address button, amenities, and official social/review/partner directory.
+  - **Neighbor Reviews Spotlight** — Interactive highlight tabs across Google (4.8★, 260+ reviews) and Facebook (5.0★) feedback.
 
 ## Deployment (Vercel)
-Import `Anis1988/villagecoffeenewtown` into Vercel with Framework Preset set to **Other** and no build command.
+Push to `main` on `Anis1988/villagecoffeenewtown` — Vercel serves `index.html`, `styles.css`, `app.js`, and `assets/` directly as a zero-build static site.
