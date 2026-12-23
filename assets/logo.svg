@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Village Coffee Shop Emblem">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171d18"/>
+      <stop offset="100%" stop-color="#0d110e"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#69c487"/>
+      <stop offset="50%" stop-color="#e39d5c"/>
+      <stop offset="100%" stop-color="#69c487"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="114" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="5"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#69c487" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <!-- Botanical wreath accents inspired by the in-store chalkboard seal -->
+  <g fill="none" stroke="#69c487" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M52 152 C34 124 38 82 66 56"/>
+    <path d="M188 152 C206 124 202 82 174 56"/>
+    <path d="M44 122 C35 114 38 104 48 107 C50 116 48 120 44 122 Z" fill="#69c487" fill-opacity="0.35"/>
+    <path d="M48 92 C41 82 46 72 56 77 C56 85 53 90 48 92 Z" fill="#e39d5c" fill-opacity="0.4" stroke="#e39d5c"/>
+    <path d="M196 122 C205 114 202 104 192 107 C190 116 192 120 196 122 Z" fill="#69c487" fill-opacity="0.35"/>
+    <path d="M192 92 C199 82 194 72 184 77 C184 85 187 90 192 92 Z" fill="#e39d5c" fill-opacity="0.4" stroke="#e39d5c"/>
+  </g>
+  <!-- Steaming coffee cup icon -->
+  <g transform="translate(88 52)" fill="none" stroke="#f5efe6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 14 C22 7 28 7 28 1" stroke="#e39d5c"/>
+    <path d="M36 14 C36 7 42 7 42 1" stroke="#69c487"/>
+    <path d="M12 22 H48 V36 C48 45 41 51 30 51 C19 51 12 45 12 36 Z" fill="#f5efe6" fill-opacity="0.08"/>
+    <path d="M48 25 H53 C57 25 59 28 59 31.5 C59 35 57 38 53 38 H48"/>
+    <line x1="8" y1="56" x2="52" y2="56" stroke="#e39d5c"/>
+  </g>
+  <!-- Typography -->
+  <text x="120" y="138" text-anchor="middle" fill="#f5efe6" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="0.5">Village</text>
+  <text x="120" y="162" text-anchor="middle" fill="#69c487" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="3.5">COFFEE SHOP</text>
+  <text x="120" y="186" text-anchor="middle" fill="#b8aea2" font-family="monospace" font-size="10" letter-spacing="2">NEWTOWN · OHIO</text>
+</svg>
