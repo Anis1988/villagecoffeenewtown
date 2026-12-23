@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="shadeMetal" x1="1530" y1="160" x2="1770" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173023"/>
+      <stop offset="55%" stop-color="#274c38"/>
+      <stop offset="100%" stop-color="#0d1b13"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#ffd58f" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#e39d4b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e39d4b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M 1550 300 L 1280 960 L 1940 960 L 1785 300 Z" fill="url(#lampGlow)"/>
+  <line x1="1668" y1="-30" x2="1668" y2="175" stroke="#181b19" stroke-width="7"/>
+  <rect x="1644" y="158" width="48" height="44" rx="8" fill="#b78440"/>
+  <rect x="1652" y="164" width="12" height="32" rx="4" fill="#e6be7d" opacity="0.5"/>
+  <path d="M 1644 192 C 1572 204 1528 248 1512 308 L 1824 308 C 1808 248 1764 204 1692 192 Z" fill="url(#shadeMetal)"/>
+  <ellipse cx="1668" cy="308" rx="156" ry="30" fill="#c98d42"/>
+  <ellipse cx="1668" cy="306" rx="142" ry="23" fill="#ffdf9e"/>
+  <circle cx="1668" cy="296" r="24" fill="#fff3d6"/>
+</svg>

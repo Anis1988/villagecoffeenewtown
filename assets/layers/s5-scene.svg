@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1813"/>
+      <stop offset="52%" stop-color="#15261e"/>
+      <stop offset="100%" stop-color="#1d1812"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="78%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f7b963" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#c4782f" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d1813" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="warmWindowPane" x1="1260" y1="220" x2="1780" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd995"/>
+      <stop offset="55%" stop-color="#d58a3b"/>
+      <stop offset="100%" stop-color="#6b3c16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#twilightSky)"/>
+  <rect width="1920" height="1080" fill="url(#windowGlow)"/>
+  <rect x="1170" y="130" width="760" height="770" fill="#1c2720"/>
+  <rect x="1260" y="240" width="520" height="460" rx="8" fill="url(#warmWindowPane)" stroke="#2c1c10" stroke-width="18"/>
+  <line x1="1520" y1="240" x2="1520" y2="700" stroke="#2c1c10" stroke-width="14"/>
+  <line x1="1260" y1="470" x2="1780" y2="470" stroke="#2c1c10" stroke-width="14"/>
+  <path d="M 1215 245 L 1830 245 L 1805 160 L 1245 160 Z" fill="#183626"/>
+  <line x1="1215" y1="245" x2="1830" y2="245" stroke="#d19a52" stroke-width="4"/>
+  <rect x="0" y="855" width="1920" height="225" fill="#171410"/>
+  <ellipse cx="1510" cy="910" rx="340" ry="62" fill="#e59c44" opacity="0.16"/>
+</svg>

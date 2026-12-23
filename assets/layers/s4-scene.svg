@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="s4Room" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141e18"/>
+      <stop offset="52%" stop-color="#1f2d23"/>
+      <stop offset="100%" stop-color="#2c2419"/>
+    </linearGradient>
+    <radialGradient id="s4Amber" cx="76%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#e7a652" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#b9752f" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#141e18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#s4Room)"/>
+  <rect width="1920" height="1080" fill="url(#s4Amber)"/>
+  <rect x="1080" y="340" width="760" height="22" rx="4" fill="#4f311b"/>
+  <rect x="1080" y="540" width="760" height="22" rx="4" fill="#4f311b"/>
+  <rect x="1140" y="160" width="150" height="145" rx="6" fill="#293d30" stroke="#704a29" stroke-width="10"/>
+  <rect x="1340" y="130" width="210" height="175" rx="6" fill="#2d4335" stroke="#704a29" stroke-width="10"/>
+  <circle cx="1445" cy="218" r="46" fill="#d99c4e" opacity="0.4"/>
+  <circle cx="1680" cy="230" r="36" fill="#ffd996" opacity="0.88"/>
+  <circle cx="1680" cy="230" r="95" fill="#f1ac4e" opacity="0.22"/>
+  <rect x="1668" y="266" width="24" height="58" rx="4" fill="#8b6232"/>
+  <rect x="0" y="835" width="1920" height="245" fill="#22170e"/>
+  <line x1="0" y1="835" x2="1920" y2="835" stroke="#4d321c" stroke-width="6"/>
+</svg>

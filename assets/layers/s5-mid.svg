@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bistroTop" x1="1260" y1="810" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35463b"/>
+      <stop offset="55%" stop-color="#1e2b23"/>
+      <stop offset="100%" stop-color="#0f1712"/>
+    </linearGradient>
+    <filter id="s5Shad" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <ellipse cx="1690" cy="995" rx="430" ry="185" fill="url(#bistroTop)" stroke="#5b7363" stroke-opacity="0.45" stroke-width="5"/>
+  <ellipse cx="1585" cy="922" rx="92" ry="26" fill="#080d0a" opacity="0.58" filter="url(#s5Shad)"/>
+  <path d="M 1638 806 C 1684 804 1686 864 1635 876" stroke="#c8924d" stroke-width="15" stroke-linecap="round" fill="none"/>
+  <path d="M 1502 786 C 1502 874 1528 920 1578 920 C 1628 920 1654 874 1654 786 Z" fill="#274434"/>
+  <ellipse cx="1578" cy="786" rx="76" ry="20" fill="#3a604b"/>
+  <ellipse cx="1578" cy="788" rx="68" ry="16" fill="#b4753d"/>
+</svg>
