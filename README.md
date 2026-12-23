@@ -1,12 +1,27 @@
-# Village Coffee Shop — Newtown, OH
+# Village Coffee Shop — Newtown, Ohio
 
-Modern informational showcase website for **Village Coffee Shop** (`7397 Main St, Suite H, Newtown, OH 45244`).
+Modern **Vite + TypeScript** informational showcase website for **Village Coffee Shop** (`7397 Main St, Suite H, Newtown, OH 45244`).
 
-## Features
-- **Official Circular Logo** — Cropped and circularly masked from the Village Coffee Shop Facebook emblem into `assets/logo.svg` (used in the navbar, hero showcase, footer, and browser favicon).
-- **Purely Informational Showcase** — No checkout, cart, or online ordering; focused on what the shop offers, live hours, community reviews, and official links.
-- **Verified Shop Details** — Real Newtown hours (`Mon: Closed`, `Tue–Fri: 6:30 AM – 3 PM`, `Sat: 7 AM – 3 PM`, `Sun: 7:30 AM – 3 PM`), real storefront & interior photos, Lotus Plant Energy Refreshers, homemade breakfast/lunch/bakery offerings, and local goods.
-- **Community & Review Links** — Direct links to Facebook (`facebook.com/villagecoffeenewtown`), Instagram (`@VillageCoffeeNewtown`), Google Reviews, Write a Google Review, Google Maps Directions, direct phone, and the Village of Newtown Directory.
+## Stack & Architecture
+- **Vite 6 + Strict TypeScript 5 (`tsc --noEmit`)** — Modular, strictly typed client code in `src/`:
+  - `src/types/shop.ts` — Domain types for weekly schedules, dietary filters, and pairing logic.
+  - `src/data/shopData.ts` — Verified Newtown hours, address constants, and Drink & Bite Finder recommendation rules.
+  - `src/modules/hours.ts` — Eastern Time (`America/New_York`) live open/closed & closing-soon telemetry overlaid on static HTML weekly hours.
+  - `src/modules/menu.ts` — Sliding-underline tabs, keyboard navigation, dietary filtering, live search with count/clear, and Web Animations API smooth `<details>` accordions.
+  - `src/modules/finder.ts` — Interactive Drink & Bite pairing recommender.
+  - `src/modules/motion.ts` — Scroll-progress hairline, scroll-spy nav highlighting, subtle hero depth drift, staggered scroll reveals, ambient cursor glow, smooth mobile drawer, and sticky mobile quick-action dock.
+  - `src/styles/main.css` — Fluid `clamp()` typography, dark/light themes, mobile-first responsiveness, and `prefers-reduced-motion` support.
+- **SEO-First Static HTML** — All 19 menu items and weekly hours live directly in `index.html` so search engines and non-JS clients see everything immediately.
+- **Self-Hosted Social Preview** — `api/og.js` serves `/og-image.jpg` (`800×420` JPEG) via `vercel.json` rewrites.
 
-## Deployment (Vercel)
-Import `Anis1988/villagecoffeenewtown` into Vercel with Framework Preset set to **Other** and no build command.
+## Local Development
+```bash
+npm install
+npm run dev
+```
+
+## Build & Deployment (Vercel)
+```bash
+npm run build
+```
+`vercel.json` automatically runs `npm run build` (`tsc --noEmit && vite build`) and deploys `dist/` alongside the `/api/og` serverless function.
