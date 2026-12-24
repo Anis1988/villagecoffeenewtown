@@ -120,7 +120,6 @@ export function initMenuLedger(): void {
 
       row.hidden = !show;
       if (show) {
-        row.style.setProperty('--row-idx', String(visibleCount));
         visibleCount += 1;
       } else {
         row.open = false;
@@ -142,23 +141,29 @@ export function initMenuLedger(): void {
     }
   };
 
-  const selectTab = (tab: HTMLButtonElement): void => {
+  const selectTabByCategory = (catName: string, shouldScrollTab: boolean): void => {
+    const targetTab = tabs.find((t) => t.dataset.cat === catName);
+    if (!targetTab) return;
     tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-    tab.setAttribute('aria-selected', 'true');
-    activeCat = tab.dataset.cat ?? activeCat;
+    targetTab.setAttribute('aria-selected', 'true');
+    activeCat = catName;
     searchQuery = '';
     if (searchInput) searchInput.value = '';
     positionIndicator();
-    tab.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'center',
-    });
+    if (shouldScrollTab) {
+      targetTab.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
     applyFilters();
   };
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('click', () => {
+      selectTabByCategory(tab.dataset.cat ?? activeCat, true);
+    });
     tab.addEventListener('keydown', (event: KeyboardEvent) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
@@ -166,7 +171,16 @@ export function initMenuLedger(): void {
       const next = tabs[(index + dir + tabs.length) % tabs.length];
       if (next) {
         next.focus();
-        selectTab(next);
+        selectTabByCategory(next.dataset.cat ?? activeCat, true);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-jump-cat]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const targetCat = trigger.dataset.jumpCat;
+      if (targetCat) {
+        selectTabByCategory(targetCat, false);
       }
     });
   });

@@ -14,6 +14,40 @@ const SUN_ICON =
 
 const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
 
+export function initAnnouncementBar(): void {
+  const bar = document.getElementById('announcementBar');
+  const closeBtn = document.getElementById('announcementClose');
+  if (!bar || !closeBtn) return;
+
+  try {
+    if (window.sessionStorage.getItem('vcs-banner-closed') === '1') {
+      bar.hidden = true;
+      document.documentElement.style.setProperty('--banner-h', '0px');
+      return;
+    }
+  } catch {
+    // Ignore storage restriction
+  }
+
+  const syncHeight = (): void => {
+    const h = bar.hidden ? 0 : bar.offsetHeight;
+    document.documentElement.style.setProperty('--banner-h', `${h}px`);
+  };
+
+  closeBtn.addEventListener('click', () => {
+    bar.hidden = true;
+    document.documentElement.style.setProperty('--banner-h', '0px');
+    try {
+      window.sessionStorage.setItem('vcs-banner-closed', '1');
+    } catch {
+      // Ignore storage restriction
+    }
+  });
+
+  window.addEventListener('resize', syncHeight, { passive: true });
+  syncHeight();
+}
+
 export function initThemeToggle(): void {
   const htmlEl = document.documentElement;
   const toggleBtn = document.getElementById('themeToggle');
@@ -25,7 +59,7 @@ export function initThemeToggle(): void {
     try {
       window.localStorage.setItem('vcs-theme', theme);
     } catch {
-      // Ignore storage restrictions in private browsing
+      // Ignore storage restrictions
     }
     themeSvg.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
     toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -76,7 +110,7 @@ export function initNavigationAndScrollEffects(): void {
     }
 
     if (mobileDock) {
-      mobileDock.classList.toggle('visible', scrollY > 280);
+      mobileDock.classList.toggle('visible', scrollY > 300);
     }
 
     if (heroImg && !reducedMotion && scrollY < window.innerHeight * 1.15) {
@@ -95,7 +129,6 @@ export function initNavigationAndScrollEffects(): void {
   window.addEventListener('scroll', onScroll, { passive: true });
   updateScrollVisuals();
 
-  // Scroll-spy active nav indicator
   if ('IntersectionObserver' in window && sections.length > 0 && navLinks.length > 0) {
     const spyObserver = new IntersectionObserver(
       (entries) => {
@@ -104,7 +137,8 @@ export function initNavigationAndScrollEffects(): void {
           const id = entry.target.getAttribute('id');
           if (!id) return;
           navLinks.forEach((link) => {
-            const matches = link.getAttribute('href') === `#${id}`;
+            const href = link.getAttribute('href');
+            const matches = href === `#${id}`;
             link.classList.toggle('active', matches);
             if (matches) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
@@ -117,7 +151,6 @@ export function initNavigationAndScrollEffects(): void {
     sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  // Fluid staggered reveal on scroll
   const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
   if ('IntersectionObserver' in window && !reducedMotion) {
     const revealObserver = new IntersectionObserver(
@@ -136,7 +169,6 @@ export function initNavigationAndScrollEffects(): void {
     revealNodes.forEach((node) => node.classList.add('is-visible'));
   }
 
-  // Ambient cursor glow inside the dark Drink Finder band (desktop fine pointers)
   const finderBand = document.getElementById('finder');
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   if (finderBand && finePointer && !reducedMotion) {
@@ -153,7 +185,6 @@ export function initNavigationAndScrollEffects(): void {
     );
   }
 
-  // Mobile Drawer Controls
   if (mobileToggle && mobileDrawer && header) {
     const closeDrawer = (): void => {
       mobileDrawer.classList.remove('open');

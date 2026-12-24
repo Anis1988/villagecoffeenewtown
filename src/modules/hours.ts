@@ -24,18 +24,18 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
       isOpen: true,
       dayIdx,
       closingSoon,
-      visitStatusText: `Open now in Newtown until 3:00 PM Eastern (Today: ${today.label})${suffix}`,
-      heroHoursText: `Open now until 3:00 PM · Today (${today.day}): ${today.label}${suffix}`,
+      visitStatusText: `Open now until 3:00 PM Eastern (Today: ${today.label})${suffix}`,
+      heroHoursText: `Open now · Today (${today.day}): ${today.label}${suffix}`,
     };
   }
 
   if (today && today.open !== null && hourDecimal < today.open) {
-    const openAt = today.label.split(' to ')[0] ?? '6:30 AM';
+    const openAt = today.label.split(' - ')[0] ?? '6:30 AM';
     return {
       isOpen: false,
       dayIdx,
       closingSoon: false,
-      visitStatusText: `Closed right now. Opens today at ${openAt} Eastern (${today.label}).`,
+      visitStatusText: `Closed now · Opens today at ${openAt} Eastern (${today.label})`,
       heroHoursText: `Closed now · Opens today at ${openAt} (${today.label})`,
     };
   }
@@ -43,11 +43,11 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
   for (let offset = 1; offset <= 7; offset += 1) {
     const nextDay = SHOP_HOURS[(dayIdx + offset) % 7];
     if (nextDay && nextDay.open !== null) {
-      const openAt = nextDay.label.split(' to ')[0] ?? '6:30 AM';
+      const openAt = nextDay.label.split(' - ')[0] ?? '6:30 AM';
       const visitStatusText =
         offset === 1
-          ? `Closed right now. Opens tomorrow (${nextDay.day}) at ${openAt} Eastern.`
-          : `Closed right now. Opens ${nextDay.day} at ${openAt} Eastern.`;
+          ? `Closed now · Opens tomorrow (${nextDay.day}) at ${openAt} Eastern`
+          : `Closed now · Opens ${nextDay.day} at ${openAt} Eastern`;
       const heroHoursText =
         offset === 1
           ? `Closed now · Opens tomorrow at ${openAt} (${nextDay.label})`
@@ -66,8 +66,8 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     isOpen: false,
     dayIdx,
     closingSoon: false,
-    visitStatusText: 'Tue-Fri 6:30 AM to 3:00 PM · Sat 7:00 AM to 3:00 PM · Sun 7:30 AM to 3:00 PM',
-    heroHoursText: 'Tue-Fri 6:30 AM to 3:00 PM · Sat 7:00 AM to 3:00 PM · Sun 7:30 AM to 3:00 PM',
+    visitStatusText: 'Tue-Fri 6:30 AM - 3:00 PM · Sat 7:00 AM - 3:00 PM · Sun 7:30 AM - 3:00 PM',
+    heroHoursText: 'Tue-Fri 6:30 AM - 3:00 PM · Sat 7:00 AM - 3:00 PM · Sun 7:30 AM - 3:00 PM',
   };
 }
 
@@ -107,7 +107,7 @@ export function initLiveHours(): void {
         }
       });
     } catch {
-      // Static HTML weekly hours remain visible on fallback
+      // Static HTML weekly hours remain cleanly displayed on fallback
     }
   };
 
