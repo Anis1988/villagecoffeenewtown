@@ -14,18 +14,14 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     hourDecimal >= today.open &&
     hourDecimal < today.close;
 
-  const closingSoon =
-    isOpen && today !== undefined && today.close !== null && today.close - hourDecimal <= 0.75;
-
   if (isOpen && today) {
     const minsLeft = today.close !== null ? Math.round((today.close - hourDecimal) * 60) : 0;
-    const suffix = closingSoon ? ` · Closes in ${minsLeft} min` : '';
+    const closingNote = minsLeft <= 45 ? `, closing in ${minsLeft} min` : '';
     return {
       isOpen: true,
       dayIdx,
-      closingSoon,
-      visitStatusText: `Open now until 3:00 PM Eastern (Today: ${today.label})${suffix}`,
-      heroHoursText: `Open now · Today (${today.day}): ${today.label}${suffix}`,
+      visitStatusText: `Open now until 3:00 PM Eastern (${today.day}: ${today.label}${closingNote})`,
+      heroHoursText: `Open now, ${today.label}${closingNote}`,
     };
   }
 
@@ -34,9 +30,8 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     return {
       isOpen: false,
       dayIdx,
-      closingSoon: false,
-      visitStatusText: `Closed now · Opens today at ${openAt} Eastern (${today.label})`,
-      heroHoursText: `Closed now · Opens today at ${openAt} (${today.label})`,
+      visitStatusText: `Closed right now, opens today at ${openAt} Eastern (${today.label})`,
+      heroHoursText: `Closed right now, opens today at ${openAt}`,
     };
   }
 
@@ -44,20 +39,12 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     const nextDay = SHOP_HOURS[(dayIdx + offset) % 7];
     if (nextDay && nextDay.open !== null) {
       const openAt = nextDay.label.split(' - ')[0] ?? '6:30 AM';
-      const visitStatusText =
-        offset === 1
-          ? `Closed now · Opens tomorrow (${nextDay.day}) at ${openAt} Eastern`
-          : `Closed now · Opens ${nextDay.day} at ${openAt} Eastern`;
-      const heroHoursText =
-        offset === 1
-          ? `Closed now · Opens tomorrow at ${openAt} (${nextDay.label})`
-          : `Closed now · Opens ${nextDay.day} at ${openAt} (${nextDay.label})`;
+      const dayRef = offset === 1 ? `tomorrow (${nextDay.day})` : nextDay.day;
       return {
         isOpen: false,
         dayIdx,
-        closingSoon: false,
-        visitStatusText,
-        heroHoursText,
+        visitStatusText: `Closed right now, opens ${dayRef} at ${openAt} Eastern`,
+        heroHoursText: `Closed right now, opens ${dayRef} at ${openAt}`,
       };
     }
   }
@@ -65,16 +52,14 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
   return {
     isOpen: false,
     dayIdx,
-    closingSoon: false,
-    visitStatusText: 'Tue-Fri 6:30 AM - 3:00 PM · Sat 7:00 AM - 3:00 PM · Sun 7:30 AM - 3:00 PM',
-    heroHoursText: 'Tue-Fri 6:30 AM - 3:00 PM · Sat 7:00 AM - 3:00 PM · Sun 7:30 AM - 3:00 PM',
+    visitStatusText: 'Tue-Fri 6:30 AM - 3:00 PM, Sat 7:00 AM - 3:00 PM, Sun 7:30 AM - 3:00 PM',
+    heroHoursText: 'Tue-Fri 6:30 AM - 3:00 PM, Sat 7:00 AM - 3:00 PM, Sun 7:30 AM - 3:00 PM',
   };
 }
 
 export function initLiveHours(): void {
   const statusEl = document.getElementById('visitStatus');
   const heroHoursEl = document.getElementById('heroHours');
-  const heroDotEl = document.getElementById('heroStatusDot');
   const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#hoursBody tr'));
 
   const update = (): void => {
@@ -83,16 +68,12 @@ export function initLiveHours(): void {
 
       if (statusEl) {
         statusEl.textContent = status.visitStatusText;
-        statusEl.classList.toggle('closed', !status.isOpen);
+        statusEl.dataset.open = String(status.isOpen);
       }
 
       if (heroHoursEl) {
         heroHoursEl.textContent = status.heroHoursText;
-      }
-
-      if (heroDotEl) {
-        heroDotEl.classList.toggle('is-open', status.isOpen);
-        heroDotEl.classList.toggle('is-closed', !status.isOpen);
+        heroHoursEl.dataset.open = String(status.isOpen);
       }
 
       rows.forEach((tr) => {
@@ -100,14 +81,14 @@ export function initLiveHours(): void {
         const schedule = SHOP_HOURS[rowDay];
         if (!schedule) return;
         const isToday = rowDay === status.dayIdx;
-        tr.classList.toggle('today', isToday);
+        tr.classList.toggle('is-today', isToday);
         const dayCell = tr.querySelector('td:first-child');
         if (dayCell) {
-          dayCell.textContent = `${schedule.day}${isToday ? ' (Today)' : ''}`;
+          dayCell.textContent = isToday ? `${schedule.day} (Today)` : schedule.day;
         }
       });
     } catch {
-      // Static HTML weekly hours remain cleanly displayed on fallback
+      // Static HTML weekly hours remain cleanly displayed
     }
   };
 

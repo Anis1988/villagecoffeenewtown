@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Village Coffee Shop | Newtown, Ohio</title>
-  <meta name="description" content="Family-owned neighborhood coffee shop at 7397 Main St, Suite H, Newtown, OH. Specialty espresso, Lotus plant energy refreshers, homemade breakfast and lunch, fresh bakery, and local goods. Open Tue-Sun." />
+  <meta name="description" content="Family-owned neighborhood coffee house at 7397 Main St, Suite H, Newtown, OH. Full-flavor house coffee, specialty lattes, Lotus plant energy refreshers, homemade breakfast and lunch, fresh bakery, and local goods." />
   <meta property="og:title" content="Village Coffee Shop | Newtown, Ohio" />
-  <meta property="og:description" content="Come for the coffee, stay for the community. Specialty espresso, Lotus refreshers, and homemade breakfast on Main Street in Newtown, Ohio." />
+  <meta property="og:description" content="Come for the coffee, stay for the morning. Specialty espresso, Lotus refreshers, and homemade all-day breakfast on Main Street in Newtown, Ohio." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://villagecoffeenewtown.vercel.app/" />
   <meta property="og:image" content="https://villagecoffeenewtown.vercel.app/og-image.jpg" />
   <meta property="og:image:width" content="800" />
   <meta property="og:image:height" content="420" />
-  <meta property="og:image:alt" content="Village Coffee Shop in Newtown, Ohio — official logo, Main Street address, and weekly hours" />
+  <meta property="og:image:alt" content="Village Coffee Shop in Newtown, Ohio official logo, address, and weekly hours" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Village Coffee Shop | Newtown, Ohio" />
   <meta name="twitter:description" content="Specialty espresso, Lotus refreshers, and homemade all-day breakfast at 7397 Main St, Newtown, OH." />
@@ -20,52 +20,36 @@
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Dismissible Seasonal Specials Announcement Bar -->
-  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Seasonal specials announcement">
-    <div class="container announcement-inner">
-      <span>Rotating seasonal lattes, Lotus refreshers &amp; fresh bakery drops posted weekly.</span>
-      <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="announcement-link">See Facebook updates &rarr;</a>
-    </div>
-    <button type="button" class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">&times;</button>
-  </div>
-
-  <!-- Scroll-Morphing Hospitality Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
-      <a href="#" class="brand">
-        <img src="/assets/logo.svg" alt="Village Coffee Shop official logo" class="brand-logo" />
-        <span class="brand-name">Village Coffee Shop</span>
+      <a href="#top" class="brand">
+        <img src="/assets/logo.svg" alt="Village Coffee Shop logo" class="brand-logo" />
+        <span class="brand-wordmark">Village Coffee Shop</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#menu" data-jump-cat="Hot coffee & espresso">Drinks</a>
-        <a href="#menu" data-jump-cat="Breakfast & lunch">Food</a>
-        <a href="#menu" data-jump-cat="Bakery & local market">Bakery &amp; Market</a>
+        <a href="#menu" data-jump-cat="Coffee & Espresso">Drinks</a>
+        <a href="#menu" data-jump-cat="Breakfast & Lunch">Food</a>
+        <a href="#menu" data-jump-cat="Bakery & Local Goods">Local Goods</a>
         <a href="#gallery">Gallery</a>
         <a href="#reviews">Reviews</a>
-        <a href="#visit">Hours &amp; Location</a>
+        <a href="#visit">Hours &amp; Visit</a>
       </nav>
 
       <div class="nav-right">
-        <div class="nav-socials" aria-label="Social links">
-          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="nav-social-btn" aria-label="Facebook page">
+        <div class="nav-socials" aria-label="Social media">
+          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Village Coffee Shop on Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>
           </a>
-          <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="nav-social-btn" aria-label="Instagram page">
+          <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Village Coffee Shop on Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <svg id="themeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+        <a href="#menu" class="nav-cta">View Menu</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -78,510 +62,429 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-clip">
         <div class="mobile-drawer-inner">
-          <a href="#menu" data-jump-cat="Hot coffee & espresso">Drinks</a>
-          <a href="#menu" data-jump-cat="Breakfast & lunch">Food</a>
-          <a href="#menu" data-jump-cat="Bakery & local market">Bakery &amp; Market</a>
+          <a href="#menu" data-jump-cat="Coffee & Espresso">Drinks</a>
+          <a href="#menu" data-jump-cat="Breakfast & Lunch">Food</a>
+          <a href="#menu" data-jump-cat="Bakery & Local Goods">Local Goods</a>
           <a href="#gallery">Gallery</a>
           <a href="#reviews">Reviews</a>
-          <a href="#visit">Hours &amp; Location</a>
-          <a href="#finder">Drink Finder</a>
+          <a href="#visit">Hours &amp; Visit</a>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Full-bleed Centered Hospitality Hero -->
+  <main id="top">
+    <!-- Full-Bleed Interior Espresso Bar Hero -->
     <section class="hero" aria-label="Welcome to Village Coffee Shop">
       <div class="hero-media">
         <img
-          id="heroPhoto"
-          src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg"
-          alt="Village Coffee Shop storefront on Main Street in Newtown, Ohio"
+          src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg"
+          alt="Village Coffee Shop espresso bar and chalkboard menu in Newtown, Ohio"
         />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <img src="/assets/logo.svg" alt="Village Coffee Shop crest" class="hero-crest" />
-        <h1>Come for the Coffee, Stay for the Morning.</h1>
-        <p class="hero-copy">
-          Family-owned espresso bar, Lotus plant energy refreshers, and homemade all-day breakfast in the heart of Newtown.
+      <div class="container hero-inner">
+        <img src="/assets/logo.svg" alt="Village Coffee Shop official circular emblem" class="hero-crest" />
+        <h1>Come for the Coffee,<br />Stay for the Morning</h1>
+        <p class="hero-sub">
+          Family-owned neighborhood coffee house in Newtown serving full-flavor espresso, Lotus plant energy refreshers, and homemade all-day breakfast.
         </p>
-        <p class="hero-hours-line">
-          <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
-          <span id="heroHours">Tue-Fri 6:30 AM - 3:00 PM &middot; Sat 7:00 AM - 3:00 PM &middot; Sun 7:30 AM - 3:00 PM &middot; Closed Mon</span>
+        <p class="hero-hours" id="heroHours">
+          Tue-Fri 6:30 AM - 3:00 PM, Sat 7:00 AM - 3:00 PM, Sun 7:30 AM - 3:00 PM, Closed Mon
         </p>
         <div class="hero-actions">
-          <a href="#menu" class="cta-primary cta-copper">Our Menu</a>
+          <a href="#menu" class="btn-solid">View Menu</a>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4"
             target="_blank"
             rel="noopener noreferrer"
-            class="hero-link"
+            class="btn-outline"
           >
-            Get Directions &nearr;
+            Get Directions
           </a>
         </div>
-        <a href="#visit" class="hero-address-pin">
+        <a href="#visit" class="hero-pin">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
           <span>7397 Main St, Suite H, Newtown, OH 45244</span>
         </a>
       </div>
     </section>
 
-    <!-- 1. Warm Editorial Welcome Section -->
+    <!-- 1. Welcome Story Split on Crisp Chalk White -->
     <section id="welcome" class="welcome-section">
-      <div class="container welcome-inner" data-reveal>
-        <h2>Welcome to Village Coffee Shop</h2>
-        <p>
-          Conceived as a warm neighborhood gathering spot on Main Street in Newtown, our family-owned coffee house serves Eastside regulars, commuters, and weekend visitors beneath distinctive stained glass and cozy coffee decor.
-        </p>
-        <p>
-          Order at the counter, and we&apos;ll craft your espresso or Lotus refresher right away and bring piping-hot homemade breakfast sandwiches straight to your table. Bring your laptop, your family, or your pup for our outdoor patio seating.
-        </p>
+      <div class="container welcome-grid">
+        <div class="welcome-photo-frame">
+          <img
+            src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg"
+            alt="Village Coffee Shop storefront on Main Street in Newtown, Ohio"
+            loading="lazy"
+          />
+          <blockquote class="welcome-quote">
+            <p>&ldquo;Our regulars come every day. They&apos;ve watched me grow up; many of them are like family to the Village staff.&rdquo;</p>
+            <cite>Kendall Wright, Manager, in Anderson City Lifestyle</cite>
+          </blockquote>
+        </div>
 
-        <blockquote class="welcome-quote">
-          <p>&ldquo;Our regulars come every day. They&apos;ve watched me grow up; many of them are like family to the Village staff.&rdquo;</p>
-          <cite>Kendall Wright, Manager, featured in Anderson City Lifestyle</cite>
-        </blockquote>
-
-        <div class="welcome-actions">
-          <a href="#menu" class="cta-primary">Explore Our Menu</a>
-          <a href="https://citylifestyle.com/articles/coffee-lovers-guide" target="_blank" rel="noopener noreferrer" class="text-link">Read the Anderson City Lifestyle feature &nearr;</a>
+        <div class="welcome-copy">
+          <h2>Newtown&apos;s Neighborhood Gathering Spot</h2>
+          <p>
+            Village Coffee Shop is a family-owned coffee house right on Main Street in Newtown, Ohio. Neighbors, commuters, and weekend visitors gather beneath distinctive stained glass and warm coffee decor for fresh drip coffee, handcrafted lattes, and homemade meals served all day.
+          </p>
+          <p>
+            Order at the counter, and we&apos;ll bring hot food to your table or pack everything to go. Spend the morning with us, bring your laptop for free Wi-Fi, stop in with your kids, or relax with your dog at our outdoor patio tables.
+          </p>
+          <p>
+            Alongside the coffee bar and kitchen, we stock fresh bagged coffee, local honey, handmade gifts, and small-batch jellies from local partner Always Canning right inside Suite H.
+          </p>
+          <div class="welcome-actions">
+            <a href="#menu" class="btn-solid">Browse the Menu</a>
+            <a href="https://citylifestyle.com/articles/coffee-lovers-guide" target="_blank" rel="noopener noreferrer" class="inline-link">Read the Anderson City Lifestyle feature</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Static-HTML Interactive Menu Ledger -->
-    <section id="menu" class="menu-section">
+    <!-- 2. Signature Dark Slate Chalkboard Menu Board (100% Static HTML) -->
+    <section id="menu" class="chalkboard-section">
       <div class="container">
-        <div data-reveal>
-          <h2>What we serve on Main Street</h2>
-          <p class="section-intro">
-            Order at the counter, and we&apos;ll bring hot food to your table or pack everything to go. Filter by category or tap any item for counter notes and pairings.
-          </p>
+        <div class="chalkboard-header">
+          <div>
+            <h2>The Chalkboard Menu</h2>
+            <p class="section-intro">
+              Made fresh to order at the counter. Switch boards below, filter by dietary option, or search across every drink and dish.
+            </p>
+          </div>
+          <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="btn-outline">Daily Specials on Facebook</a>
         </div>
 
-        <div class="menu-toolbar" data-reveal style="--reveal-delay: 1">
-          <div class="tab-strip-wrap">
-            <div class="tab-strip" role="tablist" aria-label="Menu categories" id="menuTabList">
-              <button type="button" class="menu-tab" role="tab" aria-selected="true" data-cat="Hot coffee & espresso">Hot coffee &amp; espresso</button>
-              <button type="button" class="menu-tab" role="tab" aria-selected="false" data-cat="Cold craft & Lotus">Cold craft &amp; Lotus</button>
-              <button type="button" class="menu-tab" role="tab" aria-selected="false" data-cat="Breakfast & lunch">Breakfast &amp; lunch</button>
-              <button type="button" class="menu-tab" role="tab" aria-selected="false" data-cat="Bakery & local market">Bakery &amp; local market</button>
-              <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-            </div>
-          </div>
+        <div class="plaque-rule" aria-hidden="true"></div>
 
-          <div class="menu-filters-row">
-            <div class="segmented" role="radiogroup" aria-label="Dietary filter">
-              <label>
-                <input type="radio" name="dietFilter" value="all" checked />
-                <span>All items</span>
-              </label>
-              <label>
-                <input type="radio" name="dietFilter" value="dairyFree" />
-                <span>Dairy-free option</span>
-              </label>
-              <label>
-                <input type="radio" name="dietFilter" value="gf" />
-                <span>Gluten-free option</span>
-              </label>
-            </div>
-
-            <div class="search-field">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="search" id="menuSearch" placeholder="Search drinks or food" aria-label="Search menu items" />
-              <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>&times;</button>
-            </div>
-          </div>
-
-          <p class="menu-result-count" id="menuResultCount" aria-live="polite">6 items in Hot coffee &amp; espresso</p>
-        </div>
-
-        <div class="menu-ledger" id="menuLedger" role="tabpanel" data-reveal style="--reveal-delay: 2">
-          <!-- Hot coffee & espresso -->
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Fresh Brewed House Coffee</span>
-                <span class="ledger-summary">Full-flavored drip coffee brewed fresh every morning, available in cup sizes up to 20 oz.</span>
-              </span>
-              <span class="ledger-meta">Popular</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Frequently praised by regulars for rich, full flavor and fair pricing (20 oz around $3.50).</div>
-              <div><strong>Great paired with:</strong> Homemade Blueberry Muffin or Sausage, Egg &amp; Cheese English Muffin.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Toffee Nut &amp; Vanilla Lattes</span>
-                <span class="ledger-summary">Smooth handcrafted espresso lattes balanced with warm toffee nut or classic vanilla.</span>
-              </span>
-              <span class="ledger-meta">Popular &middot; Dairy-free option</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Served hot or iced with dairy or plant-based milk alternatives on request.</div>
-              <div><strong>Great paired with:</strong> Moist homemade blueberry muffin.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Mocha Latte</span>
-                <span class="ledger-summary">Rich espresso melted with chocolate and velvety steamed milk.</span>
-              </span>
-              <span class="ledger-meta">Popular &middot; Dairy-free option</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> A standout among Newtown regulars who prefer balanced sweetness.</div>
-              <div><strong>Great paired with:</strong> Bacon, Egg &amp; Cheese Croissant.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Turtle Sundae &amp; Banana Bread Specialties</span>
-                <span class="ledger-summary">Rotating bakery-inspired and dessert-style signature coffee drinks crafted to order.</span>
-              </span>
-              <span class="ledger-meta">House specialty</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Check the front chalkboard or our Facebook page for the current seasonal rotation.</div>
-              <div><strong>Great paired with:</strong> Egg White, Tomato &amp; Mozzarella English Muffin.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Spiced Chai Latte &amp; Loose-Leaf Tea</span>
-                <span class="ledger-summary">Aromatic chai latte (regular or dirty with espresso) alongside a curated hot tea selection.</span>
-              </span>
-              <span class="ledger-meta">Dairy-free &amp; GF option</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Cozy alternative to drip coffee, customizable with plant-based milks.</div>
-              <div><strong>Great paired with:</strong> Cheese Croissant.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Classic Espresso Bar</span>
-                <span class="ledger-summary">Hand-pulled espresso, Americanos, cappuccinos, and cortados made fresh at the bar.</span>
-              </span>
-              <span class="ledger-meta">Dairy-free &amp; GF</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Prepared promptly even during busy morning rushes on Main Street.</div>
-              <div><strong>Great paired with:</strong> Toasted Breakfast Bagel.</div>
-            </div>
-          </details>
-
-          <!-- Cold craft & Lotus -->
-          <details class="ledger-row" data-cat="Cold craft & Lotus" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Lotus Plant Energy Refreshers</span>
-                <span class="ledger-summary">Bright, plant-based Lotus Energy drinks blended with real fruit puree over ice.</span>
-              </span>
-              <span class="ledger-meta">Popular &middot; Dairy-free &amp; GF</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> A warm-weather favorite featured on our storefront banner with rotating fruit blends.</div>
-              <div><strong>Great paired with:</strong> Croissant BLT or Chicken Salad Sandwich.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Cold craft & Lotus" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Iced Lattes &amp; Cold Brew</span>
-                <span class="ledger-summary">Crisp iced coffee, cold brew, and seasonal flavored cold creations made to your sweetness level.</span>
-              </span>
-              <span class="ledger-meta">Dairy-free &amp; GF option</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Customize sweetness and dairy or plant-based milk right at the counter.</div>
-              <div><strong>Great paired with:</strong> Homemade Breakfast Burrito.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Cold craft & Lotus" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Nourishing Fruit Smoothies</span>
-                <span class="ledger-summary">Freshly blended fruit smoothies crafted to order for a refreshing caffeine-free boost.</span>
-              </span>
-              <span class="ledger-meta">Caffeine-free &middot; GF</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Family-friendly choice for kids, afternoon stops, and sunny patio visits.</div>
-              <div><strong>Great paired with:</strong> Ham &amp; Cheese Sandwich.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Cold craft & Lotus" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Iced Chai &amp; Iced Teas</span>
-                <span class="ledger-summary">Chilled spiced chai lattes and crisp brewed iced teas over crystal ice.</span>
-              </span>
-              <span class="ledger-meta">Dairy-free &amp; GF</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Refreshing afternoon choice while working on free Wi-Fi or relaxing outside.</div>
-              <div><strong>Great paired with:</strong> Daily counter pastry.</div>
-            </div>
-          </details>
-
-          <!-- Breakfast & lunch -->
-          <details class="ledger-row" data-cat="Breakfast & lunch" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Homemade Breakfast Burritos</span>
-                <span class="ledger-summary">Warm, hearty breakfast burritos made fresh and served all day.</span>
-              </span>
-              <span class="ledger-meta">Customer favorite</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> One of the most frequently mentioned favorites in local reviews, brought hot to your table.</div>
-              <div><strong>Great paired with:</strong> Fresh Brewed House Coffee or Iced Latte.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Breakfast & lunch" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Egg White, Tomato &amp; Mozzarella English Muffin</span>
-                <span class="ledger-summary">Savory egg whites with ripe tomato and melted mozzarella on a piping-hot toasted English muffin.</span>
-              </span>
-              <span class="ledger-meta">Popular</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Praised by visitors for arriving piping hot with bright, balanced flavor.</div>
-              <div><strong>Great paired with:</strong> Turtle Sundae Coffee or Vanilla Latte.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Breakfast & lunch" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Sausage or Bacon, Egg &amp; Cheese Sandwiches</span>
-                <span class="ledger-summary">Classic hot breakfast sandwiches built on toasted English muffins, buttery croissants, or bagels.</span>
-              </span>
-              <span class="ledger-meta">Served all day</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Made fresh to order for dine-in or quick takeaway on your commute.</div>
-              <div><strong>Great paired with:</strong> Mocha Latte or House Coffee.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Breakfast & lunch" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Croissant BLT</span>
-                <span class="ledger-summary">Crisp bacon, lettuce, and tomato stacked on a flaky croissant for an easy midday lunch.</span>
-              </span>
-              <span class="ledger-meta">Lunch favorite</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Served alongside our all-day menu at welcoming neighborhood prices.</div>
-              <div><strong>Great paired with:</strong> Lotus Plant Energy Refresher.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Breakfast & lunch" data-dairy-free="false" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Homemade Chicken Salad &amp; Ham &amp; Cheese</span>
-                <span class="ledger-summary">Fresh lunch sandwiches made in-house for midday catch-ups on Main Street.</span>
-              </span>
-              <span class="ledger-meta">Lunch staple</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Ask at the counter about bread choices and current gluten-free options.</div>
-              <div><strong>Great paired with:</strong> Iced Tea or Fruit Smoothie.</div>
-            </div>
-          </details>
-
-          <!-- Bakery & local market -->
-          <details class="ledger-row" data-cat="Bakery & local market" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Homemade Blueberry Muffins</span>
-                <span class="ledger-summary">Moist, tender bakery-style blueberry muffins baked fresh and stocked in the front case.</span>
-              </span>
-              <span class="ledger-meta">Popular</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> A top repeat order alongside morning lattes and drip coffee.</div>
-              <div><strong>Great paired with:</strong> Toffee Nut Latte.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Bakery & local market" data-dairy-free="false" data-gf="false">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Cheese Croissants &amp; Daily Baked Goods</span>
-                <span class="ledger-summary">Flaky cheese croissants and rotating homemade pastries displayed daily at the counter.</span>
-              </span>
-              <span class="ledger-meta">Rotates daily</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Check our Facebook page to see fresh bakery drops before they sell out.</div>
-              <div><strong>Great paired with:</strong> Spiced Chai Latte.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Bakery & local market" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Gluten-Free Selections</span>
-                <span class="ledger-summary">Rotating gluten-free bakery and kitchen options prepared with extra attention at the counter.</span>
-              </span>
-              <span class="ledger-meta">Gluten-free option</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Let our team know about gluten sensitivities when ordering so we can guide you through today&apos;s options.</div>
-              <div><strong>Great paired with:</strong> Any espresso drink, Lotus Refresher, or smoothie.</div>
-            </div>
-          </details>
-
-          <details class="ledger-row" data-cat="Bakery & local market" data-dairy-free="true" data-gf="true">
-            <summary class="ledger-trigger">
-              <span>
-                <span class="ledger-title">Always Canning Jellies, Bagged Coffee &amp; Local Honey</span>
-                <span class="ledger-summary">Take-home local goods including Always Canning handmade fresh jellies, bagged coffee, honey, and seasonal gifts.</span>
-              </span>
-              <span class="ledger-meta">Local Newtown makers</span>
-              <span class="ledger-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="ledger-detail-box">
-              <div><strong>Counter note:</strong> Browse our market shelves right inside Suite H while waiting for your drink.</div>
-              <div><strong>Great paired with:</strong> A thoughtful local gift to bring home from Newtown.</div>
-            </div>
-          </details>
-
-          <div class="ledger-empty" id="ledgerEmpty" hidden>
-            No menu items match that filter. Try switching categories or clearing your search.
+        <div class="board-tabs-wrap">
+          <div class="board-tabs" role="tablist" aria-label="Menu categories" id="menuTabList">
+            <button type="button" class="board-tab" role="tab" aria-selected="true" data-cat="Coffee & Espresso">Coffee &amp; Espresso</button>
+            <button type="button" class="board-tab" role="tab" aria-selected="false" data-cat="Cold Craft & Lotus">Cold Craft &amp; Lotus</button>
+            <button type="button" class="board-tab" role="tab" aria-selected="false" data-cat="Breakfast & Lunch">Breakfast &amp; Lunch</button>
+            <button type="button" class="board-tab" role="tab" aria-selected="false" data-cat="Bakery & Local Goods">Bakery &amp; Local Goods</button>
           </div>
         </div>
 
-        <div class="menu-notes" data-reveal>
+        <div class="board-controls">
+          <div class="diet-segmented" role="radiogroup" aria-label="Dietary filter">
+            <label>
+              <input type="radio" name="dietFilter" value="all" checked />
+              <span>All items</span>
+            </label>
+            <label>
+              <input type="radio" name="dietFilter" value="dairyFree" />
+              <span>Dairy-free option</span>
+            </label>
+            <label>
+              <input type="radio" name="dietFilter" value="gf" />
+              <span>Gluten-free option</span>
+            </label>
+          </div>
+
+          <div class="board-search">
+            <svg class="board-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearch" placeholder="Search drinks, sandwiches, or muffins" aria-label="Search menu items" />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <p class="board-count" id="menuCount" aria-live="polite">6 items in Coffee &amp; Espresso</p>
+
+        <div class="menu-board" id="menuBoard" role="tabpanel">
+          <!-- Group 1: Coffee & Espresso -->
+          <div class="menu-group" data-cat="Coffee & Espresso">
+            <h3 class="menu-group-heading" hidden>Coffee &amp; Espresso</h3>
+            <div class="menu-columns">
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Fresh Brewed House Coffee</h4>
+                  <span class="menu-entry-diet">Up to 20 oz</span>
+                </div>
+                <p class="menu-entry-desc">Full-flavored drip coffee brewed fresh every morning, never watered down.</p>
+                <p class="menu-entry-note">Regulars highlight the rich roast and fair pricing (20 oz around $3.50).</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Toffee Nut &amp; Vanilla Lattes</h4>
+                  <span class="menu-entry-diet">Dairy-free option</span>
+                </div>
+                <p class="menu-entry-desc">Smooth handcrafted espresso lattes balanced with warm toffee nut or classic vanilla.</p>
+                <p class="menu-entry-note">Available hot or iced with dairy or plant-based milk.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Mocha Latte</h4>
+                  <span class="menu-entry-diet">Dairy-free option</span>
+                </div>
+                <p class="menu-entry-desc">Rich espresso melted with chocolate and velvety steamed milk.</p>
+                <p class="menu-entry-note">Balanced chocolate sweetness that pairs cleanly with morning croissants.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Turtle Sundae &amp; Banana Bread Specialties</h4>
+                  <span class="menu-entry-diet">Seasonal rotation</span>
+                </div>
+                <p class="menu-entry-desc">Bakery-inspired and dessert-style signature coffee drinks crafted to order.</p>
+                <p class="menu-entry-note">Check the front chalkboard or Facebook for today&apos;s featured flavors.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Spiced Chai Latte &amp; Loose-Leaf Tea</h4>
+                  <span class="menu-entry-diet">Dairy-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Fragrant spiced chai (regular or dirty with an espresso shot) plus curated hot teas.</p>
+                <p class="menu-entry-note">Customizable with oat, almond, or traditional dairy milk.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Classic Espresso Bar</h4>
+                  <span class="menu-entry-diet">Dairy-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Hand-pulled espresso, Americanos, cappuccinos, and cortados pulled fast at the bar.</p>
+                <p class="menu-entry-note">Great paired with a toasted breakfast bagel or English muffin.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 2: Cold Craft & Lotus -->
+          <div class="menu-group" data-cat="Cold Craft & Lotus">
+            <h3 class="menu-group-heading" hidden>Cold Craft &amp; Lotus</h3>
+            <div class="menu-columns">
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Lotus Plant Energy Refreshers</h4>
+                  <span class="menu-entry-diet">Dairy-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Plant-based Lotus Energy blended over ice with real fruit puree in rotating fruit combinations.</p>
+                <p class="menu-entry-note">Our signature crisp afternoon refresher featured on Main Street.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Iced Lattes &amp; Cold Brew</h4>
+                  <span class="menu-entry-diet">Dairy-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Crisp iced coffee, cold brew, and seasonal cold creations customized to your sweetness preference.</p>
+                <p class="menu-entry-note">Choose dairy or plant-based milk alternatives at the counter.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Nourishing Fruit Smoothies</h4>
+                  <span class="menu-entry-diet">Caffeine-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Freshly blended fruit smoothies crafted to order for a refreshing pick-me-up.</p>
+                <p class="menu-entry-note">Family-friendly favorite for kids and sunny outdoor patio visits.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Iced Chai &amp; Iced Teas</h4>
+                  <span class="menu-entry-diet">Dairy-free &amp; GF</span>
+                </div>
+                <p class="menu-entry-desc">Chilled spiced chai lattes and crisp freshly brewed iced teas over ice.</p>
+                <p class="menu-entry-note">Pairs easily with lunch sandwiches or a counter pastry.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 3: Breakfast & Lunch -->
+          <div class="menu-group" data-cat="Breakfast & Lunch">
+            <h3 class="menu-group-heading" hidden>Breakfast &amp; Lunch</h3>
+            <div class="menu-columns">
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Homemade Breakfast Burritos</h4>
+                  <span class="menu-entry-diet">Served all day</span>
+                </div>
+                <p class="menu-entry-desc">Warm, hearty breakfast burritos made fresh in our kitchen and brought hot to your table.</p>
+                <p class="menu-entry-note">One of the most praised staples across Newtown customer reviews.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Egg White, Tomato &amp; Mozzarella English Muffin</h4>
+                  <span class="menu-entry-diet">Served all day</span>
+                </div>
+                <p class="menu-entry-desc">Savory egg whites with ripe tomato and melted mozzarella on a piping-hot toasted English muffin.</p>
+                <p class="menu-entry-note">Bright, balanced morning favorite alongside a specialty latte.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Sausage or Bacon, Egg &amp; Cheese Sandwiches</h4>
+                  <span class="menu-entry-diet">Served all day</span>
+                </div>
+                <p class="menu-entry-desc">Classic hot breakfast sandwiches built on toasted English muffins, buttery croissants, or bagels.</p>
+                <p class="menu-entry-note">Made fresh for dine-in or quick takeaway on your morning commute.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Croissant BLT</h4>
+                  <span class="menu-entry-diet">Lunch favorite</span>
+                </div>
+                <p class="menu-entry-desc">Crisp bacon, lettuce, and tomato stacked on a flaky croissant for an easy midday lunch.</p>
+                <p class="menu-entry-note">Pairs nicely with a cold brew or Lotus Plant Energy refresher.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="false" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Homemade Chicken Salad &amp; Ham &amp; Cheese</h4>
+                  <span class="menu-entry-diet">GF bread option</span>
+                </div>
+                <p class="menu-entry-desc">Fresh lunch sandwiches made in-house for relaxed midday catch-ups on Main Street.</p>
+                <p class="menu-entry-note">Ask at the counter about today&apos;s bread choices and gluten-free adaptations.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 4: Bakery & Local Goods -->
+          <div class="menu-group" data-cat="Bakery & Local Goods">
+            <h3 class="menu-group-heading" hidden>Bakery &amp; Local Goods</h3>
+            <div class="menu-columns">
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Homemade Blueberry Muffins</h4>
+                  <span class="menu-entry-diet">Baked fresh</span>
+                </div>
+                <p class="menu-entry-desc">Moist, tender bakery-style blueberry muffins stocked fresh in the front case.</p>
+                <p class="menu-entry-note">A top repeat order alongside Toffee Nut lattes and drip coffee.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="false" data-gf="false">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Cheese Croissants &amp; Daily Pastries</h4>
+                  <span class="menu-entry-diet">Rotates daily</span>
+                </div>
+                <p class="menu-entry-desc">Flaky cheese croissants and rotating homemade sweet bakes displayed daily at the counter.</p>
+                <p class="menu-entry-note">Follow our Facebook page for fresh morning pastry drops.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Gluten-Free Selections</h4>
+                  <span class="menu-entry-diet">Gluten-free option</span>
+                </div>
+                <p class="menu-entry-desc">Rotating gluten-free bakery and kitchen options handled with attentive care at the counter.</p>
+                <p class="menu-entry-note">Let our team know about gluten or celiac sensitivities when ordering.</p>
+              </article>
+
+              <article class="menu-entry" data-dairy-free="true" data-gf="true">
+                <div class="menu-entry-head">
+                  <h4 class="menu-entry-name">Always Canning Jellies, Bagged Coffee &amp; Honey</h4>
+                  <span class="menu-entry-diet">Local Newtown goods</span>
+                </div>
+                <p class="menu-entry-desc">Take-home local goods including Always Canning handmade fresh jellies, bagged coffee, honey, and seasonal gifts.</p>
+                <p class="menu-entry-note">Browse our market corner right inside Suite H while waiting for your drink.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="menu-empty" id="menuEmpty" hidden>
+            No menu items match that filter. Clear your search or switch back to All items to see the full chalkboard.
+          </div>
+        </div>
+
+        <div class="board-footnotes">
           <p>
-            <strong>Pricing &amp; daily specials:</strong> Current prices are posted on our in-store chalkboard and vary by size and milk choice. Seasonal lattes, cold brews, and pastries rotate weekly; see today&apos;s updates on <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="text-link">Facebook &nearr;</a>.
+            <strong>Pricing and seasonal specials:</strong> Current prices are posted on our in-store chalkboard and vary by cup size and milk choice. Rotating seasonal drinks and bakes are shared on <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer">Facebook</a>.
           </p>
           <p>
-            <strong>Allergy &amp; cross-contact note:</strong> Gluten-free options are available and our staff takes care with celiac requests, though our kitchen prepares wheat, dairy, and nut items and cannot guarantee a 100% allergen-free environment. Please confirm ingredients with our staff.
+            <strong>Allergy and cross-contact note:</strong> Gluten-free options are available and our staff takes care with celiac requests, though our kitchen prepares wheat, dairy, and nut items and cannot guarantee a 100% allergen-free environment. Please confirm ingredients at the counter.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Dual Full-Bleed Hospitality Spotlight Bands -->
-    <section class="spotlight-split" aria-label="Featured shop highlights">
-      <div class="spotlight-panel spotlight-pine" data-reveal>
+    <!-- 3. Dual 50/50 Full-Bleed Hospitality Spotlight Bands -->
+    <section class="feature-split" aria-label="Shop highlights">
+      <div class="feature-panel panel-emerald">
         <h2>Lotus Plant Energy &amp; Cold Craft</h2>
         <p>
-          Need an afternoon lift without the espresso? Try our plant-based Lotus Energy refreshers blended with real fruit puree, cold brew, iced chai, or freshly blended fruit smoothies.
+          Looking for a crisp afternoon pick-me-up? Try our plant-based Lotus Energy refreshers mixed with real fruit puree, cold brew, iced chai, or freshly blended fruit smoothies.
         </p>
-        <a href="#menu" data-jump-cat="Cold craft & Lotus" class="cta-primary cta-copper">View Cold Craft</a>
+        <a href="#menu" data-jump-cat="Cold Craft & Lotus" class="btn-outline">Explore Cold Craft</a>
       </div>
 
-      <div class="spotlight-panel spotlight-roast" data-reveal style="--reveal-delay: 1">
+      <div class="feature-panel panel-walnut">
         <h2>Local Makers Inside Suite H</h2>
         <p>
-          Celebrate Ohio craftsmanship while you sip. Pick up fresh bagged coffee, local honey, seasonal gifts, and small-batch handmade fresh jellies from local partner Always Canning.
+          Take a taste of Newtown home. Our shelves feature fresh bagged coffee, local honey, seasonal gifts, and small-batch handmade jellies from local partner Always Canning.
         </p>
-        <a href="#menu" data-jump-cat="Bakery & local market" class="cta-primary cta-copper">Browse Local Market</a>
+        <a href="#menu" data-jump-cat="Bakery & Local Goods" class="btn-outline">See Local Goods</a>
       </div>
     </section>
 
-    <!-- 4. Shop Atmosphere Gallery & Amenities -->
-    <section id="gallery">
+    <!-- 4. Shop Atmosphere Mosaic Gallery & Practical Visit Details -->
+    <section id="gallery" class="gallery-section">
       <div class="container">
-        <div data-reveal>
-          <h2>Inside Village Coffee Shop</h2>
-          <p class="section-intro">
-            Settle in beneath stained glass and warm coffee decor, or enjoy fresh air on our outdoor patio right on Main Street. Click a photo to view it larger.
-          </p>
-        </div>
+        <h2>Inside Village Coffee Shop</h2>
+        <p class="section-intro">
+          Warm stained glass, chalkboard specials, indoor seating, and outdoor tables on Main Street. Select any photo to inspect it closer.
+        </p>
 
-        <div class="gallery-grid" data-reveal style="--reveal-delay: 1">
+        <div class="gallery-mosaic">
           <button
             type="button"
-            class="gallery-photo-btn"
+            class="gallery-tile"
             data-lightbox-src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg"
             data-lightbox-alt="Inside Village Coffee Shop showing the espresso bar and chalkboard menu"
-            data-lightbox-caption="Espresso bar, rotating chalkboard specials, and front bakery case in Suite H."
+            data-lightbox-caption="Espresso bar, rotating chalkboard menu, and front bakery case in Suite H."
           >
             <img
               src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg"
               alt="Inside Village Coffee Shop showing the espresso bar and chalkboard menu"
               loading="lazy"
             />
-            <span class="gallery-caption-bar">
-              <span>Espresso bar &amp; chalkboard menu</span>
-              <span>View &nearr;</span>
-            </span>
+            <span class="tile-caption">Espresso bar and chalkboard menu</span>
           </button>
 
           <button
             type="button"
-            class="gallery-photo-btn"
+            class="gallery-tile"
             data-lightbox-src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg"
             data-lightbox-alt="Village Coffee Shop storefront at 7397 Main St in Newtown, Ohio"
-            data-lightbox-caption="Our Main Street storefront at 7397 Main St, Suite H with free lot and street parking."
+            data-lightbox-caption="7397 Main St, Suite H in Newtown with free parking lot and street parking."
           >
             <img
               src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/0.jpg"
               alt="Village Coffee Shop storefront at 7397 Main St in Newtown, Ohio"
               loading="lazy"
             />
-            <span class="gallery-caption-bar">
-              <span>Main Street storefront, Newtown</span>
-              <span>View &nearr;</span>
-            </span>
+            <span class="tile-caption">Main Street storefront in Newtown</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile tile-plaque"
+            data-lightbox-src="/assets/logo.svg"
+            data-lightbox-alt="Village Coffee Shop hand-painted circular wooden plaque emblem"
+            data-lightbox-caption="Our hand-painted circular Village Coffee Shop emblem."
+          >
+            <img src="/assets/logo.svg" alt="Village Coffee Shop circular wooden emblem" loading="lazy" />
+            <span>Official Newtown Emblem</span>
           </button>
         </div>
 
-        <div class="amenities-block" data-reveal>
-          <h3>Good to know before you visit</h3>
+        <div class="amenities-block">
+          <h3>Good to Know Before You Stop In</h3>
           <ul class="amenities-list">
             <li>Free parking lot and Main Street parking</li>
             <li>Indoor seating and dog-friendly outdoor patio</li>
-            <li>Free Wi-Fi and plenty of tables for laptop work</li>
+            <li>Free Wi-Fi and comfortable tables for laptop work</li>
             <li>Dairy-free milk alternatives and gluten-free options</li>
             <li>Wheelchair accessible entrance, seating, and restroom</li>
             <li>Family-friendly with high chairs and tap-to-pay</li>
@@ -590,178 +493,91 @@
       </div>
     </section>
 
-    <!-- 5. Bean & Barley-Style Reviews Carousel -->
-    <section id="reviews" class="reviews-band">
+    <!-- 5. Interactive Reviews Carousel -->
+    <section id="reviews" class="reviews-section">
       <div class="container">
-        <div data-reveal>
-          <h2>Reviews from Newtown Neighbors</h2>
-          <p class="rating-summary">
-            Rated <strong>4.8 out of 5</strong> across 260+ Google reviews and <strong>5.0</strong> on Facebook.
-          </p>
-        </div>
+        <h2>Reviews From Newtown Neighbors</h2>
+        <p class="reviews-rating">
+          Rated <strong>4.8 out of 5</strong> across 260+ Google reviews and <strong>5.0</strong> on Facebook.
+        </p>
 
-        <div class="reviews-carousel" id="reviewsCarousel" aria-live="polite" data-reveal style="--reveal-delay: 1">
+        <div class="reviews-carousel" id="reviewsCarousel" aria-live="polite">
           <article class="review-slide is-active">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;The food and coffee has always been amazing, especially for my celiac wife. They were so kind and on top of it. We come here every week and stuff like this is exactly why.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Weekly Newtown regular</cite>
+            <cite>Google Review, weekly Newtown regular</cite>
           </article>
 
           <article class="review-slide">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Toffee Nut latte was perfect and the blueberry muffin was delicious, moist, and tasty. I&apos;ll be back for sure next time I&apos;m on the Eastside.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Eastside visitor</cite>
+            <cite>Google Review, Eastside visitor</cite>
           </article>
 
           <article class="review-slide">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Great atmosphere with fun coffee decor, great coffee, and delicious sandwiches. The egg white, tomato, and mozzarella English muffin came out piping hot, and the Turtle Sundae coffee was just as yummy.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Local guide</cite>
+            <cite>Google Review, local guide</cite>
           </article>
 
           <article class="review-slide">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;What a nice cozy place. The ladies working the counter were sweet and accommodating. I like full-flavor hot coffee, not light brown water, and $3.50 for a 20 oz has my business.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Morning coffee regular</cite>
+            <cite>Google Review, morning coffee regular</cite>
           </article>
 
           <article class="review-slide">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;The coffee is so yummy and the food is good. The atmosphere is cozy and there are many locals. Plan on sitting for a bit to enjoy it. There is also outside seating and the staff is very nice.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Neighborhood guest</cite>
+            <cite>Google Review, neighborhood guest</cite>
           </article>
 
           <article class="review-slide">
             <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Pleasantly surprised! It was packed when we walked in, but the coffees came out relatively fast and very delicious. The perfect amount of sweetness, and great price too.&rdquo;</blockquote>
-            <cite>Review on Google &middot; Recent visitor</cite>
+            <cite>Google Review, recent visitor</cite>
           </article>
         </div>
 
-        <div class="carousel-controls" aria-label="Reviews carousel controls">
-          <button type="button" class="carousel-arrow" id="reviewsPrev" aria-label="Previous review">&lsaquo;</button>
-          <div class="carousel-dots" id="reviewsDots"></div>
-          <button type="button" class="carousel-arrow" id="reviewsNext" aria-label="Next review">&rsaquo;</button>
-          <button type="button" class="carousel-text-btn" id="reviewsPlayToggle" aria-pressed="false">Pause</button>
-          <button type="button" class="carousel-text-btn" id="reviewsViewAll" aria-expanded="false">Show all 6 reviews</button>
+        <div class="carousel-bar" aria-label="Review slider controls">
+          <button type="button" class="carousel-btn" id="reviewsPrev" aria-label="Previous review">Prev</button>
+          <span class="carousel-counter" id="reviewsCounter">1 of 6</span>
+          <button type="button" class="carousel-btn" id="reviewsNext" aria-label="Next review">Next</button>
+          <button type="button" class="carousel-btn" id="reviewsPlayToggle" aria-pressed="false">Pause</button>
+          <button type="button" class="carousel-btn" id="reviewsViewAll" aria-expanded="false">Show all 6</button>
         </div>
 
-        <div class="reviews-footer" data-reveal>
+        <div class="reviews-actions">
           <a
             href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4"
             target="_blank"
             rel="noopener noreferrer"
-            class="cta-primary"
+            class="btn-solid"
           >
             Write a Google Review
           </a>
-          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="text-link">Read all Google reviews &nearr;</a>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="btn-outline btn-outline-dark">Read All Google Reviews</a>
         </div>
       </div>
     </section>
 
-    <!-- 6. Interactive Drink & Bite Pairing Finder -->
-    <section id="finder" class="roast-band">
+    <!-- 6. Full-Width Map Band Leading Directly into the 4-Column Footer -->
+    <section id="visit" class="visit-band">
       <div class="container">
-        <div data-reveal>
-          <h2>Not sure what to try? Find a pairing</h2>
-          <p class="section-intro">
-            Tell us what you are in the mood for and we will suggest a popular drink and kitchen pairing from our Newtown counter.
-          </p>
-        </div>
-
-        <div class="finder-layout" data-reveal style="--reveal-delay: 1">
-          <div class="finder-controls">
-            <fieldset class="finder-group">
-              <legend>Drink style</legend>
-              <div class="segmented">
-                <label>
-                  <input type="radio" name="finderStyle" value="warm" checked />
-                  <span>Warm</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderStyle" value="iced" />
-                  <span>Iced</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderStyle" value="energy" />
-                  <span>Fruit energy</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset class="finder-group">
-              <legend>Flavor mood</legend>
-              <div class="segmented">
-                <label>
-                  <input type="radio" name="finderMood" value="sweet" checked />
-                  <span>Sweet &amp; cozy</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderMood" value="classic" />
-                  <span>Classic coffee</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderMood" value="tea" />
-                  <span>Chai &amp; fruit</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset class="finder-group">
-              <legend>Kitchen pairing</legend>
-              <div class="segmented">
-                <label>
-                  <input type="radio" name="finderFood" value="breakfast" checked />
-                  <span>Hot breakfast</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderFood" value="bakery" />
-                  <span>Fresh bakery</span>
-                </label>
-                <label>
-                  <input type="radio" name="finderFood" value="lunch" />
-                  <span>Lunch bite</span>
-                </label>
-              </div>
-            </fieldset>
-          </div>
-
-          <div class="finder-result" id="finderResult" aria-live="polite">
-            <div class="finder-label" id="finderDrinkNote">Customer favorite</div>
-            <div class="finder-drink" id="finderDrinkTitle">Toffee Nut, Banana Bread, or Mocha Latte</div>
-            <p class="finder-desc" id="finderDrinkDesc">
-              Cozy espresso favorites that Newtown locals rave about. Ask what seasonal flavor is featured on today&apos;s chalkboard.
-            </p>
-            <div class="finder-pairing">
-              <div class="finder-label">Suggested kitchen pairing</div>
-              <h3 id="finderFoodTitle">Homemade Breakfast Burrito or Egg White English Muffin</h3>
-              <p id="finderFoodDesc">
-                Order at the counter and we&apos;ll bring it hot straight to your table or pack it to go.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Full-Width Map Header Leading into Bean & Barley-Style 4-Column Footer -->
-    <section id="visit" class="visit-section">
-      <div class="container">
-        <div class="visit-head" data-reveal>
+        <div class="visit-top">
           <div>
             <h2>Find Us on Main Street</h2>
             <p class="visit-status" id="visitStatus">
-              Tue-Fri 6:30 AM - 3:00 PM &middot; Sat 7:00 AM - 3:00 PM &middot; Sun 7:30 AM - 3:00 PM &middot; Closed Mon
+              Tue-Fri 6:30 AM - 3:00 PM, Sat 7:00 AM - 3:00 PM, Sun 7:30 AM - 3:00 PM, Closed Mon
             </p>
           </div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4"
             target="_blank"
             rel="noopener noreferrer"
-            class="cta-primary"
+            class="btn-solid"
           >
-            Get Directions &nearr;
+            Get Directions
           </a>
         </div>
       </div>
@@ -776,22 +592,22 @@
     </section>
   </main>
 
-  <!-- 4-Column Hospitality Footer (Location | Hours | Find Us On | Contact Us) -->
-  <footer class="hospitality-footer">
+  <!-- 4-Column Slate Hospitality Footer -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <h3>Location</h3>
           <p class="footer-strong">Village Coffee Shop</p>
           <p>7397 Main St, Suite H<br />Newtown, OH 45244</p>
-          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <div class="footer-action-row">
             <a
               href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4"
               target="_blank"
               rel="noopener noreferrer"
               class="footer-link"
             >
-              Get Directions &nearr;
+              Get Directions
             </a>
             <button type="button" class="footer-link" id="copyAddressBtn">Copy Address</button>
           </div>
@@ -813,25 +629,25 @@
         </div>
 
         <div class="footer-col">
-          <h3>Find Us On</h3>
-          <nav class="footer-social-list" aria-label="Official social and local listings">
-            <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="footer-social-item">
+          <h3>Find Us</h3>
+          <nav class="footer-social-list" aria-label="Official social and community links">
+            <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>
               <span>Facebook</span>
             </a>
-            <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="footer-social-item">
+            <a href="https://www.instagram.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
               <span>Instagram</span>
             </a>
-            <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="footer-social-item">
+            <a href="https://www.google.com/maps/place/?q=place_id:ChIJ10TstgqrQYgRpB2T2llRfJ4" target="_blank" rel="noopener noreferrer" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
               <span>Google Reviews</span>
             </a>
-            <a href="https://newtownohio.gov/local-business-directory/" target="_blank" rel="noopener noreferrer" class="footer-social-item">
+            <a href="https://newtownohio.gov/local-business-directory/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
               <span>Newtown Directory</span>
             </a>
-            <a href="https://alwayscanning.com/" target="_blank" rel="noopener noreferrer" class="footer-social-item">
+            <a href="https://alwayscanning.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8"/><path d="M7 7h10l1 12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L7 7z"/></svg>
               <span>Always Canning</span>
             </a>
@@ -839,35 +655,33 @@
         </div>
 
         <div class="footer-col">
-          <h3>Contact Us</h3>
+          <h3>Contact</h3>
           <p><a href="tel:+15133767152" class="footer-strong">(513) 376-7152</a></p>
           <p>Order at the counter, and we&apos;ll bring hot food to your table or pack everything to go.</p>
-          <a href="tel:+15133767152" class="footer-link">Call the Shop &rarr;</a>
+          <a href="tel:+15133767152" class="footer-link">Call the Shop</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="footer-brand">
-          <img src="/assets/logo.svg" alt="Village Coffee Shop logo" class="brand-logo" style="width:36px; height:36px;" />
-          <span>Village Coffee Shop &middot; Newtown, Ohio</span>
+          <img src="/assets/logo.svg" alt="Village Coffee Shop logo" />
+          <span>Village Coffee Shop, Newtown, Ohio</span>
         </div>
-        <a href="#top" class="footer-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
+        <a href="#top" class="footer-link">Back to Top</a>
       </div>
     </div>
   </footer>
 
-  <!-- Native Photo Lightbox Modal -->
+  <!-- Native Photo Lightbox -->
   <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Enlarged shop photo">
-    <div class="lightbox-wrap">
-      <img id="lightboxImage" src="" alt="" />
-      <div class="lightbox-foot">
-        <span id="lightboxCaption"></span>
-        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
-      </div>
+    <img id="lightboxImage" src="" alt="" />
+    <div class="lightbox-foot">
+      <span id="lightboxCaption"></span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
     </div>
   </dialog>
 
-  <!-- Mobile Floating Quick-Action Dock -->
+  <!-- Mobile Quick-Action Bar -->
   <nav class="mobile-dock" id="mobileDock" aria-label="Quick actions">
     <a href="#menu">Menu</a>
     <a

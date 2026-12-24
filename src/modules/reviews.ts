@@ -4,7 +4,7 @@ export function initReviewsCarousel(): void {
   const nextBtn = document.getElementById('reviewsNext');
   const playToggleBtn = document.getElementById('reviewsPlayToggle');
   const viewAllBtn = document.getElementById('reviewsViewAll');
-  const dotsWrap = document.getElementById('reviewsDots');
+  const counterEl = document.getElementById('reviewsCounter');
   const slides = Array.from(document.querySelectorAll<HTMLElement>('#reviewsCarousel .review-slide'));
 
   if (!carouselEl || slides.length === 0) return;
@@ -17,35 +17,17 @@ export function initReviewsCarousel(): void {
 
   carouselEl.classList.add('is-carousel');
 
-  const dotButtons: HTMLButtonElement[] = [];
-  if (dotsWrap) {
-    dotsWrap.innerHTML = '';
-    slides.forEach((_, idx) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'carousel-dot';
-      dot.setAttribute('aria-label', `Show review ${idx + 1} of ${slides.length}`);
-      dot.addEventListener('click', () => {
-        if (showAll) setShowAll(false);
-        goTo(idx);
-        restartAutoplay();
-      });
-      dotsWrap.appendChild(dot);
-      dotButtons.push(dot);
-    });
-  }
-
   const renderSlides = (): void => {
     slides.forEach((slide, idx) => {
-      const active = showAll || idx === activeIdx;
-      slide.classList.toggle('is-active', active);
-      slide.hidden = !active;
+      const visible = showAll || idx === activeIdx;
+      slide.hidden = !visible;
+      slide.classList.toggle('is-active', visible);
     });
-    dotButtons.forEach((dot, idx) => {
-      const current = !showAll && idx === activeIdx;
-      dot.classList.toggle('is-active', current);
-      dot.setAttribute('aria-pressed', String(current));
-    });
+    if (counterEl) {
+      counterEl.textContent = showAll
+        ? `Showing all ${slides.length} reviews`
+        : `${activeIdx + 1} of ${slides.length}`;
+    }
   };
 
   const goTo = (index: number): void => {
@@ -71,25 +53,18 @@ export function initReviewsCarousel(): void {
     if (!isPlaying || showAll) return;
     timerId = window.setInterval(() => {
       goTo(activeIdx + 1);
-    }, 5600);
-  };
-
-  const restartAutoplay = (): void => {
-    if (isPlaying && !showAll) startAutoplay();
+    }, 6000);
   };
 
   const setShowAll = (next: boolean): void => {
     showAll = next;
     carouselEl.classList.toggle('show-all', showAll);
     if (viewAllBtn) {
-      viewAllBtn.textContent = showAll ? 'Carousel view' : `Show all ${slides.length} reviews`;
+      viewAllBtn.textContent = showAll ? 'Single review view' : `Show all ${slides.length}`;
       viewAllBtn.setAttribute('aria-expanded', String(showAll));
     }
-    if (showAll) {
-      stopAutoplay();
-    } else {
-      startAutoplay();
-    }
+    if (showAll) stopAutoplay();
+    else startAutoplay();
     renderSlides();
   };
 
@@ -97,7 +72,7 @@ export function initReviewsCarousel(): void {
     prevBtn.addEventListener('click', () => {
       if (showAll) setShowAll(false);
       goTo(activeIdx - 1);
-      restartAutoplay();
+      startAutoplay();
     });
   }
 
@@ -105,7 +80,7 @@ export function initReviewsCarousel(): void {
     nextBtn.addEventListener('click', () => {
       if (showAll) setShowAll(false);
       goTo(activeIdx + 1);
-      restartAutoplay();
+      startAutoplay();
     });
   }
 
@@ -119,15 +94,13 @@ export function initReviewsCarousel(): void {
   }
 
   if (viewAllBtn) {
-    viewAllBtn.addEventListener('click', () => {
-      setShowAll(!showAll);
-    });
+    viewAllBtn.addEventListener('click', () => setShowAll(!showAll));
   }
 
   carouselEl.addEventListener('mouseenter', stopAutoplay);
-  carouselEl.addEventListener('mouseleave', restartAutoplay);
+  carouselEl.addEventListener('mouseleave', startAutoplay);
   carouselEl.addEventListener('focusin', stopAutoplay);
-  carouselEl.addEventListener('focusout', restartAutoplay);
+  carouselEl.addEventListener('focusout', startAutoplay);
 
   let touchStartX = 0;
   carouselEl.addEventListener(
@@ -147,7 +120,7 @@ export function initReviewsCarousel(): void {
       const delta = touch.clientX - touchStartX;
       if (Math.abs(delta) > 44) {
         goTo(delta < 0 ? activeIdx + 1 : activeIdx - 1);
-        restartAutoplay();
+        startAutoplay();
       }
     },
     { passive: true },

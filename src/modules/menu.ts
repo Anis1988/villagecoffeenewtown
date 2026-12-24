@@ -1,187 +1,119 @@
 import type { DietaryFilter } from '../types/shop';
 
-const prefersReducedMotion = (): boolean =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function attachSmoothAccordion(details: HTMLDetailsElement): void {
-  const summary = details.querySelector<HTMLElement>('summary');
-  const content = details.querySelector<HTMLElement>('.ledger-detail-box');
-  if (!summary || !content) return;
-
-  let activeAnim: Animation | null = null;
-  let isClosing = false;
-  let isExpanding = false;
-
-  summary.addEventListener('click', (event: MouseEvent) => {
-    if (prefersReducedMotion()) return;
-    event.preventDefault();
-
-    details.style.overflow = 'hidden';
-
-    if (isClosing || !details.open) {
-      details.style.height = `${details.offsetHeight}px`;
-      details.open = true;
-
-      window.requestAnimationFrame(() => {
-        isExpanding = true;
-        const startHeight = `${details.offsetHeight}px`;
-        const endHeight = `${summary.offsetHeight + content.offsetHeight}px`;
-
-        if (activeAnim) activeAnim.cancel();
-        activeAnim = details.animate(
-          { height: [startHeight, endHeight] },
-          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        );
-        activeAnim.onfinish = () => {
-          details.style.height = '';
-          details.style.overflow = '';
-          activeAnim = null;
-          isExpanding = false;
-          isClosing = false;
-        };
-        activeAnim.oncancel = () => {
-          isExpanding = false;
-        };
-      });
-    } else if (isExpanding || details.open) {
-      isClosing = true;
-      const startHeight = `${details.offsetHeight}px`;
-      const endHeight = `${summary.offsetHeight}px`;
-
-      if (activeAnim) activeAnim.cancel();
-      activeAnim = details.animate(
-        { height: [startHeight, endHeight] },
-        { duration: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      );
-      activeAnim.onfinish = () => {
-        details.open = false;
-        details.style.height = '';
-        details.style.overflow = '';
-        activeAnim = null;
-        isClosing = false;
-        isExpanding = false;
-      };
-      activeAnim.oncancel = () => {
-        isClosing = false;
-      };
-    }
-  });
-}
-
 function isDietaryFilter(value: string): value is DietaryFilter {
   return value === 'all' || value === 'dairyFree' || value === 'gf';
 }
 
-export function initMenuLedger(): void {
+export function initMenuBoard(): void {
   const tabList = document.getElementById('menuTabList');
-  const tabIndicator = document.getElementById('tabIndicator');
   const searchInput = document.getElementById('menuSearch') as HTMLInputElement | null;
   const searchClearBtn = document.getElementById('searchClearBtn') as HTMLButtonElement | null;
-  const countEl = document.getElementById('menuResultCount');
-  const ledgerEmpty = document.getElementById('ledgerEmpty');
-  const ledgerRows = Array.from(
-    document.querySelectorAll<HTMLDetailsElement>('#menuLedger .ledger-row'),
-  );
+  const countEl = document.getElementById('menuCount');
+  const emptyEl = document.getElementById('menuEmpty');
+  const boardEl = document.getElementById('menuBoard');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('#menuBoard .menu-group'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#menuBoard .menu-entry'));
 
-  if (!tabList || !tabIndicator || !ledgerEmpty) return;
+  if (!tabList || !boardEl || !emptyEl || groups.length === 0) return;
 
-  const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>('.menu-tab'));
+  const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>('.board-tab'));
   const dietRadios = Array.from(
     document.querySelectorAll<HTMLInputElement>('input[name="dietFilter"]'),
   );
 
-  let activeCat: string = tabs[0]?.dataset.cat ?? 'Hot coffee & espresso';
+  let activeCat: string = tabs[0]?.dataset.cat ?? 'Coffee & Espresso';
   let activeDiet: DietaryFilter = 'all';
   let searchQuery = '';
 
-  ledgerRows.forEach(attachSmoothAccordion);
-
-  const positionIndicator = (): void => {
-    const selectedTab = tabList.querySelector<HTMLButtonElement>('[aria-selected="true"]');
-    if (!selectedTab) return;
-    tabIndicator.style.width = `${selectedTab.offsetWidth}px`;
-    tabIndicator.style.transform = `translateX(${selectedTab.offsetLeft}px)`;
-  };
-
   const applyFilters = (): void => {
     const q = searchQuery.trim().toLowerCase();
-    let visibleCount = 0;
+    let totalVisible = 0;
 
-    ledgerRows.forEach((row) => {
-      const cat = row.dataset.cat ?? '';
-      const isDairyFree = row.dataset.dairyFree === 'true';
-      const isGf = row.dataset.gf === 'true';
+    groups.forEach((group) => {
+      const groupCat = group.dataset.cat ?? '';
+      const groupItems = Array.from(group.querySelectorAll<HTMLElement>('.menu-entry'));
+      let groupVisible = 0;
 
-      let show = true;
-      if (!q && cat !== activeCat) show = false;
-      if (activeDiet === 'dairyFree' && !isDairyFree) show = false;
-      if (activeDiet === 'gf' && !isGf) show = false;
-      if (q && !(row.textContent ?? '').toLowerCase().includes(q)) show = false;
+      groupItems.forEach((item) => {
+        const isDairyFree = item.dataset.dairyFree === 'true';
+        const isGf = item.dataset.gf === 'true';
 
-      row.hidden = !show;
-      if (show) {
-        visibleCount += 1;
-      } else {
-        row.open = false;
+        let show = true;
+        if (!q && groupCat !== activeCat) show = false;
+        if (activeDiet === 'dairyFree' && !isDairyFree) show = false;
+        if (activeDiet === 'gf' && !isGf) show = false;
+        if (q && !(item.textContent ?? '').toLowerCase().includes(q)) show = false;
+
+        item.hidden = !show;
+        if (show) {
+          groupVisible += 1;
+          totalVisible += 1;
+        }
+      });
+
+      group.hidden = groupVisible === 0;
+      const heading = group.querySelector<HTMLElement>('.menu-group-heading');
+      if (heading) {
+        heading.hidden = !q;
       }
     });
 
-    ledgerEmpty.hidden = visibleCount > 0;
-
+    emptyEl.hidden = totalVisible > 0;
     if (searchClearBtn) {
       searchClearBtn.hidden = searchQuery.length === 0;
     }
 
     if (countEl) {
       if (q) {
-        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'match' : 'matches'} across full menu`;
+        countEl.textContent = `Showing ${totalVisible} ${totalVisible === 1 ? 'item' : 'items'} matching "${searchQuery.trim()}"`;
       } else {
-        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'item' : 'items'} in ${activeCat}`;
+        const dietNote =
+          activeDiet === 'dairyFree'
+            ? ' with dairy-free options'
+            : activeDiet === 'gf'
+              ? ' with gluten-free options'
+              : '';
+        countEl.textContent = `${totalVisible} ${totalVisible === 1 ? 'item' : 'items'} in ${activeCat}${dietNote}`;
       }
     }
   };
 
-  const selectTabByCategory = (catName: string, shouldScrollTab: boolean): void => {
-    const targetTab = tabs.find((t) => t.dataset.cat === catName);
-    if (!targetTab) return;
+  const selectCategory = (catName: string): void => {
+    const match = tabs.find((t) => t.dataset.cat === catName);
+    if (!match) return;
+
     tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-    targetTab.setAttribute('aria-selected', 'true');
+    match.setAttribute('aria-selected', 'true');
     activeCat = catName;
     searchQuery = '';
     if (searchInput) searchInput.value = '';
-    positionIndicator();
-    if (shouldScrollTab) {
-      targetTab.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'nearest',
-        inline: 'center',
-      });
-    }
+
+    boardEl.classList.remove('is-switching');
+    void boardEl.offsetWidth;
+    boardEl.classList.add('is-switching');
     applyFilters();
   };
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
-      selectTabByCategory(tab.dataset.cat ?? activeCat, true);
+      selectCategory(tab.dataset.cat ?? activeCat);
     });
     tab.addEventListener('keydown', (event: KeyboardEvent) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
-      const dir = event.key === 'ArrowRight' ? 1 : -1;
-      const next = tabs[(index + dir + tabs.length) % tabs.length];
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const next = tabs[(index + step + tabs.length) % tabs.length];
       if (next) {
         next.focus();
-        selectTabByCategory(next.dataset.cat ?? activeCat, true);
+        selectCategory(next.dataset.cat ?? activeCat);
       }
     });
   });
 
   document.querySelectorAll<HTMLElement>('[data-jump-cat]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const targetCat = trigger.dataset.jumpCat;
-      if (targetCat) {
-        selectTabByCategory(targetCat, false);
-      }
+      const cat = trigger.dataset.jumpCat;
+      if (cat) selectCategory(cat);
     });
   });
 
@@ -210,10 +142,7 @@ export function initMenuLedger(): void {
     });
   }
 
-  applyFilters();
-  window.addEventListener('resize', positionIndicator, { passive: true });
-  if (document.fonts && document.fonts.ready) {
-    void document.fonts.ready.then(positionIndicator);
+  if (items.length > 0) {
+    applyFilters();
   }
-  window.requestAnimationFrame(positionIndicator);
 }
