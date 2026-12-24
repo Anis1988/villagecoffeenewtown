@@ -95,7 +95,7 @@ export function initNavigationAndScrollEffects(): void {
   window.addEventListener('scroll', onScroll, { passive: true });
   updateScrollVisuals();
 
-  // Scroll-spy active nav underline
+  // Scroll-spy active nav indicator
   if ('IntersectionObserver' in window && sections.length > 0 && navLinks.length > 0) {
     const spyObserver = new IntersectionObserver(
       (entries) => {
@@ -136,7 +136,7 @@ export function initNavigationAndScrollEffects(): void {
     revealNodes.forEach((node) => node.classList.add('is-visible'));
   }
 
-  // Subtle ambient cursor glow on desktop Drink Finder band
+  // Ambient cursor glow inside the dark Drink Finder band (desktop fine pointers)
   const finderBand = document.getElementById('finder');
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   if (finderBand && finePointer && !reducedMotion) {
@@ -153,7 +153,7 @@ export function initNavigationAndScrollEffects(): void {
     );
   }
 
-  // Mobile drawer open/close & Escape handling
+  // Mobile Drawer Controls
   if (mobileToggle && mobileDrawer && header) {
     const closeDrawer = (): void => {
       mobileDrawer.classList.remove('open');

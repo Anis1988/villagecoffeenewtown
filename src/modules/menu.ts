@@ -68,6 +68,10 @@ function attachSmoothAccordion(details: HTMLDetailsElement): void {
   });
 }
 
+function isDietaryFilter(value: string): value is DietaryFilter {
+  return value === 'all' || value === 'dairyFree' || value === 'gf';
+}
+
 export function initMenuLedger(): void {
   const tabList = document.getElementById('menuTabList');
   const tabIndicator = document.getElementById('tabIndicator');
@@ -169,9 +173,8 @@ export function initMenuLedger(): void {
 
   dietRadios.forEach((radio) => {
     radio.addEventListener('change', () => {
-      const val = radio.value;
-      if (val === 'all' || val === 'dairyFree' || val === 'gf') {
-        activeDiet = val;
+      if (isDietaryFilter(radio.value)) {
+        activeDiet = radio.value;
         applyFilters();
       }
     });

@@ -1,11 +1,11 @@
 import { SHOP_HOURS, SHOP_TIMEZONE } from '../data/shopData';
-import type { DaySchedule, LiveHoursStatus } from '../types/shop';
+import type { LiveHoursStatus } from '../types/shop';
 
 function computeLiveStatus(now: Date): LiveHoursStatus {
   const nyDate = new Date(now.toLocaleString('en-US', { timeZone: SHOP_TIMEZONE }));
   const dayIdx = nyDate.getDay();
   const hourDecimal = nyDate.getHours() + nyDate.getMinutes() / 60;
-  const today: DaySchedule | undefined = SHOP_HOURS[dayIdx];
+  const today = SHOP_HOURS[dayIdx];
 
   const isOpen =
     today !== undefined &&
@@ -15,12 +15,9 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     hourDecimal < today.close;
 
   const closingSoon =
-    isOpen &&
-    today !== undefined &&
-    today.close !== null &&
-    today.close - hourDecimal <= 0.75;
+    isOpen && today !== undefined && today.close !== null && today.close - hourDecimal <= 0.75;
 
-  if (isOpen && today !== undefined) {
+  if (isOpen && today) {
     const minsLeft = today.close !== null ? Math.round((today.close - hourDecimal) * 60) : 0;
     const suffix = closingSoon ? ` · Closes in ${minsLeft} min` : '';
     return {
@@ -32,7 +29,7 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
     };
   }
 
-  if (today !== undefined && today.open !== null && hourDecimal < today.open) {
+  if (today && today.open !== null && hourDecimal < today.open) {
     const openAt = today.label.split(' to ')[0] ?? '6:30 AM';
     return {
       isOpen: false,
@@ -44,8 +41,8 @@ function computeLiveStatus(now: Date): LiveHoursStatus {
   }
 
   for (let offset = 1; offset <= 7; offset += 1) {
-    const nextDay: DaySchedule | undefined = SHOP_HOURS[(dayIdx + offset) % 7];
-    if (nextDay !== undefined && nextDay.open !== null) {
+    const nextDay = SHOP_HOURS[(dayIdx + offset) % 7];
+    if (nextDay && nextDay.open !== null) {
       const openAt = nextDay.label.split(' to ')[0] ?? '6:30 AM';
       const visitStatusText =
         offset === 1
@@ -100,7 +97,7 @@ export function initLiveHours(): void {
 
       rows.forEach((tr) => {
         const rowDay = Number(tr.dataset.day);
-        const schedule: DaySchedule | undefined = SHOP_HOURS[rowDay];
+        const schedule = SHOP_HOURS[rowDay];
         if (!schedule) return;
         const isToday = rowDay === status.dayIdx;
         tr.classList.toggle('today', isToday);
@@ -110,7 +107,7 @@ export function initLiveHours(): void {
         }
       });
     } catch {
-      // Static HTML weekly hours remain cleanly displayed on fallback
+      // Static HTML weekly hours remain visible on fallback
     }
   };
 

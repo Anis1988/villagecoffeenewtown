@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="Village Coffee Shop | Newtown, Ohio" />
   <meta name="twitter:description" content="Specialty espresso, Lotus refreshers, and homemade all-day breakfast at 7397 Main St, Newtown, OH." />
   <meta name="twitter:image" content="https://villagecoffeenewtown.vercel.app/og-image.jpg" />
-  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
       <a href="#" class="brand">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop official logo" class="brand-logo" />
+        <img src="/assets/logo.svg" alt="Village Coffee Shop official logo" class="brand-logo" />
         <span class="brand-name">Village Coffee Shop</span>
       </a>
 
@@ -70,7 +70,7 @@
   </header>
 
   <main>
-    <!-- Full-bleed Photographic Hero -->
+    <!-- Full-bleed Photographic Hero with Immediate Hours & Directions -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-media">
         <img
@@ -82,17 +82,15 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop crest" class="hero-crest" />
+        <img src="/assets/logo.svg" alt="Village Coffee Shop crest" class="hero-crest" />
         <h1>Fresh coffee and warm mornings in Newtown.</h1>
         <p class="hero-copy">
           Family-owned espresso bar, Lotus plant energy refreshers, and homemade all-day breakfast at 7397 Main St, Suite H.
         </p>
-        <div class="hero-hours-wrap">
+        <p class="hero-hours-line">
           <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
-          <p class="hero-hours" id="heroHours">
-            Tue-Fri 6:30 AM to 3:00 PM &middot; Sat 7:00 AM to 3:00 PM &middot; Sun 7:30 AM to 3:00 PM &middot; Closed Mon
-          </p>
-        </div>
+          <span id="heroHours">Tue-Fri 6:30 AM to 3:00 PM &middot; Sat 7:00 AM to 3:00 PM &middot; Sun 7:30 AM to 3:00 PM &middot; Closed Mon</span>
+        </p>
         <div class="hero-actions">
           <a href="#menu" class="cta-primary cta-warm">Explore the menu</a>
           <a
@@ -107,15 +105,17 @@
       </div>
     </section>
 
-    <!-- 1. Static HTML Menu Ledger (SEO-friendly + Fluid TypeScript Filtering & WAAPI Accordions) -->
+    <!-- 1. Static HTML Menu Ledger (SEO-friendly & progressively enhanced by TypeScript) -->
     <section id="menu">
-      <div class="container" data-reveal>
-        <h2>What we serve on Main Street</h2>
-        <p class="section-intro">
-          Order at the counter, and we&apos;ll bring hot food to your table or pack everything to go. Filter by category or tap any item for counter notes and pairings.
-        </p>
+      <div class="container">
+        <div data-reveal>
+          <h2>What we serve on Main Street</h2>
+          <p class="section-intro">
+            Order at the counter, and we&apos;ll bring hot food to your table or pack everything to go. Filter by category or tap any item for counter notes and pairings.
+          </p>
+        </div>
 
-        <div class="menu-toolbar">
+        <div class="menu-toolbar" data-reveal style="--reveal-delay: 1">
           <div class="tab-strip-wrap">
             <div class="tab-strip" role="tablist" aria-label="Menu categories" id="menuTabList">
               <button type="button" class="menu-tab" role="tab" aria-selected="true" data-cat="Hot coffee & espresso">Hot coffee &amp; espresso</button>
@@ -151,10 +151,11 @@
               <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>&times;</button>
             </div>
           </div>
-          <p class="menu-result-count" id="menuResultCount" aria-live="polite"></p>
+
+          <p class="menu-result-count" id="menuResultCount" aria-live="polite">6 items in Hot coffee &amp; espresso</p>
         </div>
 
-        <div class="menu-ledger" id="menuLedger" role="tabpanel">
+        <div class="menu-ledger" id="menuLedger" role="tabpanel" data-reveal style="--reveal-delay: 2">
           <!-- Hot coffee & espresso -->
           <details class="ledger-row" data-cat="Hot coffee & espresso" data-dairy-free="true" data-gf="true">
             <summary class="ledger-trigger">
@@ -449,7 +450,7 @@
           </div>
         </div>
 
-        <div class="menu-notes">
+        <div class="menu-notes" data-reveal>
           <p>
             <strong>Pricing &amp; daily specials:</strong> Current prices are posted on our in-store chalkboard and vary by size and milk choice. Seasonal lattes, cold brews, and pastries rotate weekly; see today&apos;s updates on <a href="https://www.facebook.com/villagecoffeenewtown/" target="_blank" rel="noopener noreferrer" class="text-link">Facebook &nearr;</a>.
           </p>
@@ -462,10 +463,10 @@
 
     <!-- 2. Visit & Plain-Text Weekly Hours -->
     <section id="visit" class="visit-band">
-      <div class="container" data-reveal>
-        <h2>Visit us in Newtown</h2>
+      <div class="container">
+        <h2 data-reveal>Visit us in Newtown</h2>
         <div class="visit-grid">
-          <div>
+          <div data-reveal style="--reveal-delay: 1">
             <p class="visit-address">7397 Main St, Suite H, Newtown, OH 45244</p>
             <p class="visit-status" id="visitStatus">
               Tue-Fri 6:30 AM to 3:00 PM &middot; Sat 7:00 AM to 3:00 PM &middot; Sun 7:30 AM to 3:00 PM &middot; Closed Mon
@@ -526,6 +527,8 @@
 
           <iframe
             class="map-embed"
+            data-reveal
+            style="--reveal-delay: 2"
             title="Map showing Village Coffee Shop at 7397 Main St, Newtown, Ohio"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -535,13 +538,13 @@
       </div>
     </section>
 
-    <!-- 3. Editorial Story & Amenities -->
+    <!-- 3. Asymmetric Editorial Story & Amenities -->
     <section id="story">
-      <div class="container" data-reveal>
-        <h2>Family roots and stained glass on Main Street</h2>
+      <div class="container">
+        <h2 data-reveal>Family roots and stained glass on Main Street</h2>
         <div class="story-grid">
-          <figure class="story-figure">
-            <div class="story-photo-wrap">
+          <figure class="story-figure" data-reveal style="--reveal-delay: 1">
+            <div class="story-media-wrap">
               <img
                 src="https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/4c6a8a1a-7138-4dd7-a94d-72da143d211e/2.jpg"
                 alt="Inside Village Coffee Shop showing the espresso bar and chalkboard menu"
@@ -551,7 +554,7 @@
             <figcaption>Inside our Main Street shop: espresso bar, chalkboard specials, and neighborhood seating.</figcaption>
           </figure>
 
-          <div class="story-prose">
+          <div class="story-prose" data-reveal style="--reveal-delay: 2">
             <p>
               Village Coffee Shop is a family-owned gathering place in the heart of Newtown. Guests settle in beneath distinctive stained glass and warm coffee decor while drinks are made promptly and hot breakfast sandwiches are brought right to the table.
             </p>
@@ -566,7 +569,7 @@
           </div>
         </div>
 
-        <div class="amenities-block" data-reveal style="--reveal-delay: 80ms;">
+        <div class="amenities-block" data-reveal>
           <h3>Good to know before you visit</h3>
           <ul class="amenities-list">
             <li>Free parking lot and Main Street parking</li>
@@ -582,45 +585,47 @@
 
     <!-- 4. Neighbor Reviews -->
     <section id="reviews" class="reviews-band">
-      <div class="container" data-reveal>
-        <h2>Loved by Newtown neighbors</h2>
-        <p class="rating-summary">
-          Rated <strong>4.8 out of 5</strong> across 260+ Google reviews and <strong>5.0</strong> on Facebook.
-        </p>
+      <div class="container">
+        <div data-reveal>
+          <h2>Loved by Newtown neighbors</h2>
+          <p class="rating-summary">
+            Rated <strong>4.8 out of 5</strong> across 260+ Google reviews and <strong>5.0</strong> on Facebook.
+          </p>
+        </div>
 
         <div class="reviews-grid">
-          <article class="review-item" data-reveal style="--reveal-delay: 0ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 0">
             <blockquote>&ldquo;The food and coffee has always been amazing, especially for my celiac wife. They were so kind and on top of it. We come here every week and stuff like this is exactly why.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Weekly Newtown regular</cite>
           </article>
 
-          <article class="review-item" data-reveal style="--reveal-delay: 60ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 1">
             <blockquote>&ldquo;Toffee Nut latte was perfect and the blueberry muffin was delicious, moist, and tasty. I&apos;ll be back for sure next time I&apos;m on the Eastside.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Eastside visitor</cite>
           </article>
 
-          <article class="review-item" data-reveal style="--reveal-delay: 120ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 1">
             <blockquote>&ldquo;Great atmosphere with fun coffee decor, great coffee, and delicious sandwiches. The egg white, tomato, and mozzarella English muffin came out piping hot, and the Turtle Sundae coffee was just as yummy.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Local guide</cite>
           </article>
 
-          <article class="review-item" data-reveal style="--reveal-delay: 180ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 2">
             <blockquote>&ldquo;What a nice cozy place. The ladies working the counter were sweet and accommodating. I like full-flavor hot coffee, not light brown water, and $3.50 for a 20 oz has my business.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Morning coffee regular</cite>
           </article>
 
-          <article class="review-item" data-reveal style="--reveal-delay: 240ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 2">
             <blockquote>&ldquo;The coffee is so yummy and the food is good. The atmosphere is cozy and there are many locals. Plan on sitting for a bit to enjoy it. There is also outside seating and the staff is very nice.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Neighborhood guest</cite>
           </article>
 
-          <article class="review-item" data-reveal style="--reveal-delay: 300ms;">
+          <article class="review-item" data-reveal style="--reveal-delay: 3">
             <blockquote>&ldquo;Pleasantly surprised! It was packed when we walked in, but the coffees came out relatively fast and very delicious. The perfect amount of sweetness, and great price too.&rdquo;</blockquote>
             <cite>5 out of 5 on Google &middot; Recent visitor</cite>
           </article>
         </div>
 
-        <div class="reviews-footer">
+        <div class="reviews-footer" data-reveal>
           <a
             href="https://search.google.com/local/writereview?placeid=ChIJ10TstgqrQYgRpB2T2llRfJ4"
             target="_blank"
@@ -636,13 +641,15 @@
 
     <!-- 5. Interactive Drink & Bite Finder -->
     <section id="finder" class="forest-band">
-      <div class="container" data-reveal>
-        <h2>Not sure what to try? Find a pairing</h2>
-        <p class="section-intro">
-          Tell us what you are in the mood for and we will suggest a popular drink and kitchen pairing from our Newtown counter.
-        </p>
+      <div class="container">
+        <div data-reveal>
+          <h2>Not sure what to try? Find a pairing</h2>
+          <p class="section-intro">
+            Tell us what you are in the mood for and we will suggest a popular drink and kitchen pairing from our Newtown counter.
+          </p>
+        </div>
 
-        <div class="finder-layout">
+        <div class="finder-layout" data-reveal style="--reveal-delay: 1">
           <div class="finder-controls">
             <fieldset class="finder-group">
               <legend>Drink style</legend>
@@ -701,13 +708,13 @@
 
           <div class="finder-result" id="finderResult" aria-live="polite">
             <div class="finder-label" id="finderDrinkNote">Customer favorite</div>
-            <div class="finder-drink" id="finderDrinkTitle">Toffee Nut Latte</div>
+            <div class="finder-drink" id="finderDrinkTitle">Toffee Nut, Banana Bread, or Mocha Latte</div>
             <p class="finder-desc" id="finderDrinkDesc">
-              Smooth handcrafted espresso balanced with roasted toffee nut sweetness, available with dairy or plant-based milk.
+              Cozy espresso favorites that Newtown locals rave about. Ask what seasonal flavor is featured on today&apos;s chalkboard.
             </p>
             <div class="finder-pairing">
               <div class="finder-label">Suggested kitchen pairing</div>
-              <h3 id="finderFoodTitle">Homemade Breakfast Burrito</h3>
+              <h3 id="finderFoodTitle">Homemade Breakfast Burrito or Egg White English Muffin</h3>
               <p id="finderFoodDesc">
                 Order at the counter and we&apos;ll bring it hot straight to your table or pack it to go.
               </p>
@@ -721,7 +728,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="./assets/logo.svg" alt="Village Coffee Shop logo" class="brand-logo" />
+        <img src="/assets/logo.svg" alt="Village Coffee Shop logo" class="brand-logo" />
         <div>
           <strong>Village Coffee Shop</strong>
           <span>7397 Main St, Suite H, Newtown, OH 45244 &middot; (513) 376-7152</span>
@@ -737,19 +744,18 @@
     </div>
   </footer>
 
-  <!-- Mobile Quick-Action Dock -->
+  <!-- Mobile Quick-Action Dock (slides in once scrolled on phones) -->
   <nav class="mobile-dock" id="mobileDock" aria-label="Quick actions">
     <a href="#menu">Menu</a>
-    <a href="#visit">Hours</a>
-    <a href="tel:+15133767152">Call</a>
     <a
       href="https://www.google.com/maps/dir/?api=1&destination=Village+Coffee+Shop+7397+Main+St+Newtown+OH+45244&destination_place_id=ChIJ10TstgqrQYgRpB2T2llRfJ4"
       target="_blank"
       rel="noopener noreferrer"
-      class="dock-accent"
+      class="dock-primary"
     >
       Directions
     </a>
+    <a href="tel:+15133767152">Call</a>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
